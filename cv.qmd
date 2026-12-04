@@ -8,17 +8,17 @@ date-modified: last-modified
 
 <ul class="loose_margin">
 <li>
-<div class="split-row"><span class="left">University of Warwick</span><span class="right">Coventry, UK</span></div>
-<div class="split-row"><span class="left">Ph.D. in Computer Science</span><span class="right">09/2024 - Present</span></div>
-Supervisor: {{< var grahamc >}} and {{< var hakanf >}}
+<div class="split-row"><span class="left">{{< var inst.warwick >}}</span><span class="right">Coventry, UK</span></div>
+<div class="split-row"><span class="left">Ph.D. in Computer Science</span><span class="right">09/2024 -- Present</span></div>
+Supervisors: {{< var ppl.grahamc >}} and {{< var ppl.hakanf >}}
 </li>
 <li>
-<div class="split-row"><span class="left">Beihang University</span><span class="right">Beijing, China</span></div>
-<div class="split-row"><span class="left">M.E. in Cyberspace Security</span><span class="right">09/2019 - 01/2022</span></div>
+<div class="split-row"><span class="left">{{< var inst.beihang >}}</span><span class="right">Beijing, China</span></div>
+<div class="split-row"><span class="left">M.E. in Cyberspace Security</span><span class="right">09/2019 -- 01/2022</span></div>
 </li>
 <li>
-<div class="split-row"><span class="left">Jilin University</span><span class="right">Changchun, China</span></div>
-<div class="split-row"><span class="left">B.E. in Communication Engineering</span><span class="right">09/2015 - 07/2019</span></div>
+<div class="split-row"><span class="left">{{< var inst.jilin >}}</span><span class="right">Changchun, China</span></div>
+<div class="split-row"><span class="left">B.E. in Communication Engineering</span><span class="right">09/2015 -- 07/2019</span></div>
 </li>
 </ul>
 
@@ -26,22 +26,22 @@ Supervisor: {{< var grahamc >}} and {{< var hakanf >}}
 
 <ul class="loose_margin">
 <li>
-<div class="split-row"><span class="left">University of Oxford</span><span class="right">Oxford, UK</span></div>
-<div class="split-row"><span class="left">Visiting Research Student</span><span class="right">09/2026 - Present</span></div>
-Host: {{< var grahamc >}}
+<div class="split-row"><span class="left">{{< var inst.oxford >}}</span><span class="right">Oxford, UK</span></div>
+<div class="split-row"><span class="left">Visiting Research Student</span><span class="right">09/2026 -- 12/2026</span></div>
+Host: {{< var ppl.grahamc >}}
 </li>
 <li>
-<div class="split-row"><span class="left">University of Helsinki</span><span class="right">Helsinki, Finland</span></div>
-<div class="split-row"><span class="left">Visiting Doctoral Researcher</span><span class="right">01/2026 - 04/2026</span></div>
-Host: {{< var anttih >}}
+<div class="split-row"><span class="left">{{< var inst.helsinki >}}</span><span class="right">Helsinki, Finland</span></div>
+<div class="split-row"><span class="left">Visiting Doctoral Researcher</span><span class="right">01/2026 -- 04/2026</span></div>
+Host: {{< var ppl.anttih >}}
 </li>
 <li>
 <div class="split-row"><span class="left">PrimiHub</span><span class="right">Beijing, China</span></div>
-<div class="split-row"><span class="left">Privacy Engineer</span><span class="right">12/2022 - 08/2024</span></div>
+<div class="split-row"><span class="left">Privacy Engineer</span><span class="right">12/2022 -- 08/2024</span></div>
 </li>
 <li>
 <div class="split-row"><span class="left">OPPO Research</span><span class="right">Shenzhen, China</span></div>
-<div class="split-row"><span class="left">Machine Learning Intern</span><span class="right">05/2022 - 08/2022</span></div>
+<div class="split-row"><span class="left">Machine Learning Intern</span><span class="right">05/2022 -- 08/2022</span></div>
 </li>
 </ul>
 
@@ -59,12 +59,12 @@ Host: {{< var anttih >}}
 
 <ul class="tight_margin">
 <li>
-<div class="split-row"><span class="left">{{< var neurips >}}</span><span class="right">2026</span></div>
+<div class="split-row"><span class="left">{{< var venue.neurips >}}</span><span class="right">2026</span></div>
 </li>
 <li>
-<div class="split-row"><span class="left">{{< var aistats >}}</span><span class="right">2026 - 2027</span></div>
+<div class="split-row"><span class="left">{{< var venue.aistats >}}</span><span class="right">2026 -- 2027</span></div>
 </li>
 <li>
-<div class="split-row"><span class="left">{{< var iclr >}}</span><span class="right">2025 - 2027</span></div>
+<div class="split-row"><span class="left">{{< var venue.iclr >}}</span><span class="right">2025 -- 2027</span></div>
 </li>
 </ul>

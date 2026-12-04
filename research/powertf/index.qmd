@@ -1,12 +1,10 @@
 ---
 title: "Power Transform Revisited:<br> Numerically Stable, and Federated"
 description: Numerically stable power transforms with an extension to federated learning.
+image: "img/tree-queue.png"
 date: February 12, 2026
 aliases:
   - /powertf.html
-open-graph:
-  description: "{{< meta description >}}"
-  image: "./img/tree-queue.png"
 about:
   id: heading
   template: jolla
@@ -24,17 +22,15 @@ about:
       url: https://www.icloud.com/keynote/047P_eIh0Tro774iCTJ0YWcgg#powertf-slides
     - text: Poster
       icon: file-earmark-richtext-fill
-      url: https://www.overleaf.com/read/ztntgcbkvxpy#1fbbb8
+      url: https://www.overleaf.com/project/68c3f4617bb26cb1376e4ac7/share#2fac9b7f18b94e204e52e90028f1e4a02ae59e3ba0e662ca
 citation:
   type: paper-conference
   id: Xu2026powertf
-  title: "Power Transform Revisited: Numerically Stable, and Federated"
   author:
   - Xuefeng Xu
   - Graham Cormode
   issued:
     year: 2026
-  url: https://proceedings.mlr.press/v300/xu26d.html
   volume: 300
   page: 2800-2808
   container-title: Proceedings of the 29th international conference on artificial intelligence and statistics
@@ -45,11 +41,11 @@ citation:
 :::{#heading}
 :::{.center}
 
-##### {{< var xuefengx >}}$^1$, {{< var grahamc >}}$^2$
+##### {{< var ppl.xuefengx >}}^1^, {{< var ppl.grahamc >}}^2^
 
-##### $^1$University of Warwick, $^2$University of Oxford
+##### ^1^{{< var inst.warwick >}}, ^2^{{< var inst.oxford >}}
 
-##### [AISTATS 2026](https://virtual.aistats.org/virtual/2026/poster/13885)
+##### [{{< var venue.aistats >}} 2026](https://virtual.aistats.org/virtual/2026/poster/13885)
 
 :::
 :::
@@ -99,14 +95,18 @@ $$ {#eq-var-lmbdaout}
 As shown in @fig-nll-formula, different forms yield very different numerical behavior. Removing the constant term and factoring out $\lambda$ produces smooth NLL curves, while the other forms lead to spikes and discontinuities.
 
 ::: {#fig-nll-formula layout-ncol=2}
-![@eq-var-keepconst vs. @eq-var-removeconst](img/formula-const.svg){fig-align="center"}
+![@eq-var-keepconst vs. @eq-var-removeconst](img/formula-const.svg){#fig-formula-const fig-align="center"}
 
-![@eq-var-removeconst vs. @eq-var-lmbdaout](img/formula-lmb.svg){fig-align="center"}
+![@eq-var-removeconst vs. @eq-var-lmbdaout](img/formula-lmb.svg){#fig-formula-lmb fig-align="center"}
 
 NLL computed under different variance formulas.
 :::
 
-##### *[Takeaway 1: Equivalent formulas can behave differently, careful analysis is essential.]{.mark}*
+::: {.callout-tip}
+# Takeaway 1
+
+##### Equivalent formulas can behave differently, careful analysis is essential.
+:::
 
 ## Challenge 2: Numerical Overflow
 
@@ -134,13 +134,12 @@ Variance terms are also prone to overflow. We construct adversarial datasets tha
 
 : Adversarial datasets inducing overflow {#tbl-advdata .striped .hover}
 
-
-Such issues also appear in real-world dataset. @fig-hist shows the histograms of skewed and  large-value features in the [Ecoli](https://archive.ics.uci.edu/dataset/39/ecoli) and [House](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data) datasets.
+Such issues also appear in real-world datasets. @fig-hist shows the histograms of skewed and  large-valued features in the [Ecoli](https://archive.ics.uci.edu/dataset/39/ecoli) and [House](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data) datasets.
 
 ::: {#fig-hist layout-ncol=2}
-![](img/hist-ecoli-lip.svg){fig-align="center"}
+![Histogram of Ecoli dataset (Feature: lip)](img/hist-ecoli-lip.svg){#fig-hist-ecoli fig-align="center"}
 
-![](img/hist-house-YrSold.svg){fig-align="center"}
+![Histogram of House dataset (Feature: YrSold)](img/hist-house-YrSold.svg){#fig-hist-house fig-align="center"}
 
 Histograms of skewed and large-valued features.
 :::
@@ -148,14 +147,18 @@ Histograms of skewed and large-valued features.
 To avoid overflow, we use [log-domain computation](/blog/power-transform.qmd#log-domain-computation) for the variance. @fig-nll-log-linear compares NLL curves: linear-domain breaks down, while log-domain remains continuous and stable.
 
 ::: {#fig-nll-log-linear layout-ncol=2}
-![](img/nll-yj-ecoli-lip.svg){fig-align="center"}
+![Yeo-Johnson NLL of Ecoli dataset (Feature: lip)](img/nll-yj-ecoli-lip.svg){#fig-nll-yj-ecoli fig-align="center"}
 
-![](img/nll-bc-house-YrSold.svg){fig-align="center"}
+![Box-Cox NLL of House dataset (Feature: YrSold)](img/nll-bc-house-YrSold.svg){#fig-nll-bc-house fig-align="center"}
 
 NLL computed in log-domain vs. linear-domain.
 :::
 
-##### *[Takeaway 2: Use log-domain computation when handling extreme values.]{.mark}*
+::: {.callout-tip}
+# Takeaway 2
+
+##### Use log-domain computation when handling extreme values.
+:::
 
 ## Challenge 3: Federated Aggregation
 
@@ -188,21 +191,25 @@ $$ {#eq-var-pairwise}
 @fig-fednll-pairwise shows that naive formulas produce spiky curves, while pairwise aggregation yields smooth ones.
 
 ::: {#fig-fednll-pairwise layout-ncol=2}
-![](img/fednll-bc-house-YrSold.svg){fig-align="center"}
+![Box-Cox NLL of House dataset (Feature: YrSold)](img/fednll-bc-house-YrSold.svg){#fig-fednll-bc-house fig-align="center"}
 
-![](img/fednll-yj-house-YrSold.svg){fig-align="center"}
+![Yeo-Johnson NLL of House dataset (Feature: YrSold)](img/fednll-yj-house-YrSold.svg){#fig-fednll-yj-house fig-align="center"}
 
 NLL in federated setting: naive vs. pairwise.
 :::
 
-##### *[Takeaway 3: Avoid textbook one-pass variance formula in numerical computing.]{.mark}*
+::: {.callout-tip}
+# Takeaway 3
+
+##### Avoid textbook one-pass variance formula in numerical computing.
+:::
 
 ## Open Source Contributions
 
 Our methods have been integrated into [SciPy](https://scipy.org/) and [Scikit-learn](https://scikit-learn.org/):
 
-- [scipy.stats.boxcox_normmax](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.boxcox_normmax.html)
-- [scipy.stats.boxcox_llf](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.boxcox_llf.html) and [scipy.stats.yeojohnson_llf](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.yeojohnson_llf.html)
-- [scipy.special.boxcox](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.boxcox.html) and [scipy.special.boxcox1p](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.boxcox1p.html)
-- [scipy.special.inv_boxcox](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.inv_boxcox.html) and [scipy.special.inv_boxcox1p](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.inv_boxcox1p.html)
-- [sklearn.preprocessing.PowerTransformer](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.PowerTransformer.html)
+- [`scipy.stats.boxcox_normmax`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.boxcox_normmax.html)
+- [`scipy.stats.boxcox_llf`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.boxcox_llf.html) and [`scipy.stats.yeojohnson_llf`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.yeojohnson_llf.html)
+- [`scipy.special.boxcox`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.boxcox.html) and [`scipy.special.boxcox1p`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.boxcox1p.html)
+- [`scipy.special.inv_boxcox`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.inv_boxcox.html) and [`scipy.special.inv_boxcox1p`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.inv_boxcox1p.html)
+- [`sklearn.preprocessing.PowerTransformer`](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.PowerTransformer.html)

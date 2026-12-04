@@ -1,29 +1,52 @@
 # icon
-blog: "{{< iconify vscode-icons:file-type-rss >}}"
-paper: "{{< iconify twemoji:party-popper >}}"
-poster: "{{< iconify fxemoji:documentwithpicture >}}"
-talk: "{{< iconify twemoji:loudspeaker >}}"
-visit: "{{< iconify noto:globe-showing-asia-australia >}}"
-volunteer: "{{< iconify noto:green-heart >}}"
+icon:
+  blog: "{{< iconify vscode-icons:file-type-rss >}}"
+  event: "{{< iconify twemoji:spiral-calendar >}}"
+  paper: "{{< iconify noto:party-popper >}}"
+  poster: "{{< iconify fxemoji:documentwithpicture >}}"
+  talk: "{{< iconify noto:loudspeaker >}}"
+  visit: "{{< iconify noto:globe-showing-asia-australia >}}"
+  volunteer: "{{< iconify noto:green-heart >}}"
+
+# institutions
+inst:
+  beihang: Beihang University
+  helsinki: University of Helsinki
+  jilin: Jilin University
+  oxford: University of Oxford
+  warwick: University of Warwick
 
 # people
-anttih: "[Antti Honkela](https://www.cs.helsinki.fi/u/ahonkela/)"
-grahamc: "[Graham Cormode](https://www.cs.ox.ac.uk/people/graham.cormode/newindex.html)"
-hakanf: "[Hakan Ferhatosmanoglu](https://warwick.ac.uk/fac/sci/dcs/people/hakan_ferhatosmanoglu/)"
-joonasj: "[Joonas Jälkö](https://scholar.google.com/citations?user=7w8nM6MAAAAJ)"
-xuefengx: "[Xuefeng Xu](/)"
-yanqingy: "[Yanqing Yao](https://scholar.google.com/citations?user=arBASTIAAAAJ)"
+ppl:
+  anttih: "[Antti Honkela](https://www.cs.helsinki.fi/u/ahonkela/)"
+  grahamc: "[Graham Cormode](https://www.cs.ox.ac.uk/people/graham.cormode/newindex.html)"
+  hakanf: "[Hakan Ferhatosmanoglu](https://warwick.ac.uk/fac/sci/dcs/people/hakan_ferhatosmanoglu/)"
+  joonasj: "[Joonas Jälkö](https://scholar.google.com/citations?user=7w8nM6MAAAAJ)"
+  xuefengx: "[Xuefeng Xu](/)"
+  yanqingy: "[Yanqing Yao](https://scholar.google.com/citations?user=arBASTIAAAAJ)"
 
 # projects
-dptest: "[DPTest](/research/dptest/)"
-fedcurve: "[FedCurve](/research/fedcurve/)"
-fedps: "[FedPS](/research/fedps/)"
-powertf: "[PowerTF](/research/powertf/)"
-sprint: "[SPRINT](/research/sprint/)"
+proj:
+  dptest:
+    name: DPTest
+    url: /research/dptest/
+  fedcurve:
+    name: FedCurve
+    url: /research/fedcurve/
+  fedps:
+    name: FedPS
+    url: /research/fedps/
+  powertf:
+    name: PowerTF
+    url: /research/powertf/
+  sprint:
+    name: SPRINT
+    url: /research/sprint/
 
 # venues
-aistats: Annual Conference on Artificial Intelligence and Statistics (AISTATS)
-iclr: International Conference on Learning Representations (ICLR)
-neurips: Annual Conference on Neural Information Processing Systems (NeurIPS)
-tmlr: Transactions on Machine Learning Research (TMLR)
-vldb: International Conference on Very Large Data Bases (VLDB)
+venue:
+  aistats: International Conference on Artificial Intelligence and Statistics (AISTATS)
+  iclr: International Conference on Learning Representations (ICLR)
+  neurips: Annual Conference on Neural Information Processing Systems (NeurIPS)
+  tmlr: Transactions on Machine Learning Research (TMLR)
+  vldb: International Conference on Very Large Data Bases (VLDB)

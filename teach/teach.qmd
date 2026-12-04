@@ -1,21 +1,19 @@
 ##### Teaching Assistant
 
-##### \ \ \ \ @ University of Warwick
-
+@ {{< var inst.warwick >}}
 <ul class="tight_margin">
 <li>
-<div class="split-row"><span class="left">CS275 Probability and Statistics</span><span class="right">Autumn 2025</span></div>
+<div class="split-row"><span class="left">[CS275 Probability and Statistics](https://courses.warwick.ac.uk/modules/2025/CS275-15)</span><span class="right">Autumn 2025</span></div>
 </li>
 <li>
-<div class="split-row"><span class="left">CS909 Machine Learning Algorithms and Practice</span><span class="right">Spring 2025</span></div>
+<div class="split-row"><span class="left">[CS909 Data Mining](https://courses.warwick.ac.uk/modules/2024/CS909-15)</span><span class="right">Spring 2025</span></div>
 </li>
 <li>
-<div class="split-row"><span class="left">CS133 Professional Skills</span><span class="right">Autumn 2024</span></div>
+<div class="split-row"><span class="left">[CS133 Professional Skills](https://courses.warwick.ac.uk/modules/2024/CS133-15)</span><span class="right">Autumn 2024</span></div>
 </li>
 </ul>
 
-##### \ \ \ \ @ Beihang University
-
+@ {{< var inst.beihang >}}
 <ul class="tight_margin">
 <li>
 <div class="split-row"><span class="left">39112201 Abstract Algebra</span><span class="right">Autumn 2019</span></div>

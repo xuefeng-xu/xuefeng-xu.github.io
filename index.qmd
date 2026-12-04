@@ -22,38 +22,44 @@ Email: [xuefeng.xu@warwick.ac.uk](mailto:xuefeng.xu@warwick.ac.uk)
 
 ### About Me
 
-I am a Ph.D. student in the Department of Computer Science at the University of Warwick, co-supervised by {{< var grahamc >}} and {{< var hakanf >}}.
-Currently, I am a visiting research student at the University of Oxford.
-In spring 2026, I was a visiting doctoral researcher at the University of Helsinki, working with {{< var anttih >}}.
-I received my M.E. from Beihang University and B.E. from Jilin University.
+I am a third-year Ph.D. student at the {{< var inst.warwick >}}, co-supervised by {{< var ppl.grahamc >}} and {{< var ppl.hakanf >}}.
+In autumn 2026, I was a visiting research student at the {{< var inst.oxford >}}.
+In spring 2026, I was a visiting doctoral researcher at the {{< var inst.helsinki >}}, working with {{< var ppl.anttih >}}.
 
 ### Research Interests
 
-My research centers on the design, analysis, and implementation of privacy-preserving algorithms, including but not limited to differential privacy, federated learning, and nearest neighbor search.
-I am particularly interested in creating elegant algorithmic solutions that achieve strong, non-trivial theoretical guarantees, a philosophy that ensures both robustness and practical applicability.
+My [research](research/index.qmd) centers on the design, analysis, and implementation of privacy-preserving algorithms, including but not limited to differential privacy, federated learning, and nearest neighbor search.
+I am interested in creating elegant and practical algorithmic solutions that achieve strong theoretical guarantees.
 
 ### Recent News
 
-- 09/2026 \| {{< var poster >}} Presented a poster on {{< var fedcurve >}} at the [EuroTDP Workshop](https://eurotdp.pages.ista.ac.at/)
-- 09/2026 \| {{< var paper >}} {{< var fedcurve >}} was accepted at [VLDB 2027](https://vldb.org/2027/)
-- 09/2026 \| {{< var visit >}} Research visit hosted by {{< var grahamc >}} at the University of Oxford
-- 08/2026 \| {{< var paper >}} {{< var fedps >}} was accepted at [TMLR 2026](https://jmlr.org/tmlr/)
+- 11/2026 \| {{< var icon.event >}} Attended the [London Crypto Day 2026](https://sites.google.com/view/london-crypto-day/lcd2026)
+- 10/2026 \| {{< var icon.event >}} Attended the [Foundations of AI Rising Stars Workshop](https://warwick.ac.uk/fac/sci/dcs/events/fairs/)
+- 10/2026 \| {{< var icon.event >}} Attended the [Oxford Max Planck Summit](https://omp.mpi-sws.org/omp-summit/summit.html)
 
 <details>
 <summary>Older news</summary>
-- 05/2026 \| {{< var poster >}} Presented a poster on {{< var powertf >}} at [AISTATS 2026](https://virtual.aistats.org/Conferences/2026)
-- 02/2026 \| {{< var blog >}} New blog: [Transforming Between Distance Metrics](blog/distance-metrics.qmd)
-- 02/2026 \| {{< var talk >}} Gave a talk on {{< var fedcurve >}} and {{< var sprint >}} at the [Trustworthy Machine Learning group](https://www.helsinki.fi/en/researchgroups/trustworthy-machine-learning)
-- 01/2026 \| {{< var visit >}} Research visit hosted by {{< var anttih >}} at the University of Helsinki
-- 01/2026 \| {{< var paper >}} {{< var powertf >}} was accepted at [AISTATS 2026](https://virtual.aistats.org/Conferences/2026)
-- 10/2025 \| {{< var blog >}} New blog: [How NOT to Compute Variance?](blog/variance.qmd)
-- 09/2025 \| {{< var volunteer >}} Volunteered at [VLDB 2025](https://vldb.org/2025/)
-- 08/2025 \| {{< var poster >}} Presented a poster on {{< var fedcurve >}} at the [CISPA–ELLIS Summer School 2025](https://cispa.de/summer-school-2025)
-- 07/2025 \| {{< var blog >}} New blog: [ROC, PR and PRG Curves](blog/roc-pr-curve.qmd)
-- 04/2025 \| {{< var blog >}} New blog: [Numerically Stable Power Transform](blog/power-transform.qmd)
-- 03/2025 \| {{< var talk >}} Gave an [online talk](https://www.youtube.com/live/C0pce6jfcWg?feature=shared&t=35500) on {{< var fedps >}} at the [Flower AI Summit 2025](https://flower.ai/events/flower-ai-summit-2025/)
-- 03/2025 \| {{< var blog >}} New blog: [Monotone Piecewise Cubic Interpolation](blog/pchip.qmd)
-- 02/2025 \| {{< var talk >}} Gave a lightning talk on {{< var fedps >}} at the [Privacy in Machine Learning Meetup](https://www.imperial.ac.uk/events/183182/privacy-in-machine-learning-meetup-imperial/)
+- 09/2026 \| {{< var icon.poster >}} Presented a poster on {{< proj fedcurve >}} at the [EuroTDP Workshop](https://eurotdp.pages.ista.ac.at/)
+- 09/2026 \| {{< var icon.paper >}} {{< proj fedcurve >}} was accepted at [VLDB 2027](https://vldb.org/2027/)
+- 09/2026 \| {{< var icon.visit >}} Research visit hosted by {{< var ppl.grahamc >}} at the {{< var inst.oxford >}}
+- 08/2026 \| {{< var icon.paper >}} {{< proj fedps >}} was accepted at [TMLR 2026](https://jmlr.org/tmlr/)
+- 05/2026 \| {{< var icon.poster >}} Presented a poster on {{< proj powertf >}} at [AISTATS 2026](https://virtual.aistats.org/Conferences/2026)
+- 02/2026 \| {{< var icon.blog >}} New blog: [Transforming Between Distance Metrics](blog/distance-metrics.qmd)
+- 02/2026 \| {{< var icon.talk >}} Gave a talk on {{< proj fedcurve >}} and {{< proj sprint >}} at the [Trustworthy Machine Learning group](https://www.helsinki.fi/en/researchgroups/trustworthy-machine-learning)
+- 01/2026 \| {{< var icon.visit >}} Research visit hosted by {{< var ppl.anttih >}} at the {{< var inst.helsinki >}}
+- 01/2026 \| {{< var icon.paper >}} {{< proj powertf >}} was accepted at [AISTATS 2026](https://virtual.aistats.org/Conferences/2026)
+
+<details>
+<summary>2025</summary>
+- 10/2025 \| {{< var icon.blog >}} New blog: [How NOT to Compute Variance?](blog/variance.qmd)
+- 09/2025 \| {{< var icon.volunteer >}} Volunteered at [VLDB 2025](https://vldb.org/2025/)
+- 08/2025 \| {{< var icon.poster >}} Presented a poster on {{< proj fedcurve >}} at the [CISPA–ELLIS Summer School 2025](https://cispa.de/summer-school-2025)
+- 07/2025 \| {{< var icon.blog >}} New blog: [ROC, PR and PRG Curves](blog/roc-pr-curve.qmd)
+- 04/2025 \| {{< var icon.blog >}} New blog: [Numerically Stable Power Transform](blog/power-transform.qmd)
+- 03/2025 \| {{< var icon.talk >}} Gave an [online talk](https://www.youtube.com/live/C0pce6jfcWg?feature=shared&t=35500) on {{< proj fedps >}} at the [Flower AI Summit 2025](https://flower.ai/events/flower-ai-summit-2025/)
+- 03/2025 \| {{< var icon.blog >}} New blog: [Monotone Piecewise Cubic Interpolation](blog/pchip.qmd)
+- 02/2025 \| {{< var icon.talk >}} Gave a lightning talk on {{< proj fedps >}} at the [Privacy in Machine Learning Meetup](https://www.imperial.ac.uk/events/183182/privacy-in-machine-learning-meetup-imperial/)
+</details>
 </details>
 
 ---

@@ -52,7 +52,7 @@ $$ {#eq-nns}
 
 Many nearest neighbor search algorithms are optimized for specific metrics. However, different applications may require different similarity measures. Fortunately, these three metrics are connected through order-preserving transformations [@Bachrach2014].
 
-By preprocessing input vectors through normalization or dimension expansion, you can retrieve nearest neighbors for any metric by running an algorithm compute with a different metric. This approach is summarized in @tbl-summary and @fig-relation (see Table 2 in @Douze2025).
+By preprocessing input vectors through normalization or dimension expansion, you can retrieve nearest neighbors for any metric by running an algorithm that computes with a different metric. This approach is summarized in @tbl-summary and @fig-relation (see Table 2 in @Douze2025).
 
 | Compute | Want | Transform  | Parameter      |
 |:-------:|:----:|:----------:|:--------------:|
@@ -129,7 +129,7 @@ def ip_to_cs(X, Y):
 
 ::: {.proof}
 $$
-\argmin_i \langle\mathbf{x'}, \mathbf{y'}^{(i)}\rangle = \argmin_i \cos(\mathbf{x}, \mathbf{y}^{(i)})
+\argmax_i \langle\mathbf{x'}, \mathbf{y'}^{(i)}\rangle = \argmax_i \cos(\mathbf{x}, \mathbf{y}^{(i)})
 $$ {#eq-proof-ip-to-cs}
 :::
 
@@ -367,7 +367,7 @@ $$
 \begin{align*}
 & \argmax_i \cos(\mathbf{x'}, \mathbf{y'}^{(i)}) \\
 =& \argmax_i \frac{\langle \mathbf{x'}, \mathbf{y'}^{(i)} \rangle}{\|\mathbf{x'}\|\|\mathbf{y'}^{(i)}\|} \\
-=& \argmax_i \frac{\beta\langle \mathbf{x}, \mathbf{y}^{(i)}\rangle + \beta\|\mathbf{y}^{(i)}\|^2/2}{\sqrt{\|\mathbf{x}\|^2 + \alpha^2/4}} \\
+=& \argmax_i \frac{\beta\langle \mathbf{x}, \mathbf{y}^{(i)}\rangle - \beta\|\mathbf{y}^{(i)}\|^2/2}{\sqrt{\|\mathbf{x}\|^2 + \alpha^2/4}} \\
 =& \argmax_i \beta(\langle\mathbf{x}, \mathbf{y}^{(i)}\rangle - \|\mathbf{y}^{(i)}\|^2/2) \\
 =& \argmax_i \langle\mathbf{x}, \mathbf{y}^{(i)}\rangle - \|\mathbf{y}^{(i)}\|^2/2 \ (\text{require }\beta>0) \\
 =& \argmin_i \|\mathbf{x} - \mathbf{y}^{(i)}\|^2

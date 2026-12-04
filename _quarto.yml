@@ -35,7 +35,8 @@ website:
         text: Blog
         href: blog/index.xml
   page-footer:
-    right: "© 2026 [Xuefeng Xu](/)<br> License [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
+    left: "© {{< now '%Y' >}} [Xuefeng Xu](/)<br> License [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
+    right: "Powered by [Quarto](https://quarto.org)<br> Hosted on [GitHub](https://pages.github.com)"
     border: true
 
 format:
@@ -45,6 +46,7 @@ format:
       dark: darkly
     respect-user-color-scheme: true
     css: styles.css
+    csl: apa-7th-edition.csl
     axe: true
     toc: true
     toc-title: Contents

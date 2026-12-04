@@ -2,11 +2,9 @@
 title: Federated Computation of ROC and PR Curves
 description: Privacy-preserving ROC/PR curve approximation for federated learning.
 date: September 27, 2026
+image: "img/approx-roc.png"
 aliases:
   - /fedcurve.html
-open-graph:
-  description: "{{< meta description >}}"
-  image: "./img/approx-roc.png"
 about:
   id: heading
   template: jolla
@@ -19,7 +17,7 @@ about:
       url: https://github.com/xuefeng-xu/fedcurve
     - text: Poster
       icon: file-earmark-richtext-fill
-      url: https://www.overleaf.com/read/cyfjbwtrvnct#e4cd97
+      url: https://www.overleaf.com/project/6856c40e4ac20d55ea962d7a/share#f7e362d05970c688ffaf000a9e2c6ed6f7ee92a1e8fbb8f8
 citation:
   type: article-journal
   id: Xu2026fedcurve
@@ -28,9 +26,9 @@ citation:
   - Graham Cormode
   issued:
     year: 2026
-  url: https://arxiv.org/abs/2510.04979
   volume: 20
   issue: 2
+  page: 325-337
   container-title: Proc. VLDB Endow.
   publisher: VLDB Endowment
 ---
@@ -38,11 +36,11 @@ citation:
 :::{#heading}
 :::{.center}
 
-##### {{< var xuefengx >}}$^1$, {{< var grahamc >}}$^2$
+##### {{< var ppl.xuefengx >}}^1^, {{< var ppl.grahamc >}}^2^
 
-##### $^1$University of Warwick, $^2$University of Oxford
+##### ^1^{{< var inst.warwick >}}, ^2^{{< var inst.oxford >}}
 
-##### VLDB 2027
+##### [{{< var venue.vldb >}} 2027](https://vldb.org/pvldb/volumes/20/paper/Federated%20Computation%20of%20ROC%20and%20PR%20Curves)
 
 :::
 :::
@@ -59,11 +57,11 @@ We propose a method to approximate [Receiver Operating Characteristic (ROC) and 
 
 Our method consists of five main steps:
 
-1. **Local Histograms**: Clients build histograms for positive/negative scores.
+1. **Histograms**: Clients build local histograms for positive/negative scores.
 2. **Aggregation**: The server securely aggregates the client histograms.
-3. **Quantile Estimation**: Quantiles are estimated from bin counts.
-4. **ECDF Approximation**: Interpolate between quantiles to reconstruct ECDFs.
-5. **Curve Construction**: Use ECDFs to compute ROC and PR curves.
+3. **Quantile**: Quantiles are estimated from global histogram bin counts.
+4. **ECDF**: Interpolate between quantiles to approximate the ECDFs.
+5. **Curve**: Use ECDFs to construct the full ROC and PR curves.
 
 ### Quantile Estimation via Histograms
 
@@ -87,9 +85,9 @@ Secure aggregation protects individual client contributions during computation, 
 Let $\Phi^-(s)$ and $\Phi^+(s)$ be the ECDFs of prediction score distributions for negative and positive examples. We estimate $Q$ evenly spaced quantiles ($Q=6$ in @fig-ecdf), and apply [monotone piecewise cubic polynomial interpolation (PCHIP)](/blog/pchip.qmd) to approximate the full ECDFs.
 
 ::: {#fig-ecdf layout-ncol=2}
-![](img/ecdf-neg.svg){fig-align="center"}
+![ECDF of negative examples](img/ecdf-neg.svg){#fig-ecdf-neg fig-align="center"}
 
-![](img/ecdf-pos.svg){fig-align="center"}
+![ECDF of positive examples](img/ecdf-pos.svg){#fig-ecdf-pos fig-align="center"}
 
 ECDFs reconstructed from $Q$ quantiles for both classes.
 :::
@@ -115,9 +113,9 @@ $$ {#eq-precision}
 Here, $n^+$ and $n^-$ are the number of positive and negative examples. @fig-curve shows the resulting approximate ROC and PR curves.
 
 ::: {#fig-curve layout-ncol=2}
-![](img/approx-roc.svg){fig-align="center"}
+![ROC curve](img/approx-roc.svg){#fig-roc fig-align="center"}
 
-![](img/approx-pr.svg){fig-align="center"}
+![PR curve](img/approx-pr.svg){#fig-pr fig-align="center"}
 
 ROC and PR curves approximated from ECDFs.
 :::
@@ -162,16 +160,16 @@ Let $Q$ be the number of quantiles used. Then:
 We evaluate our method on the [Adult dataset](https://archive.ics.uci.edu/dataset/2/adult) using an [XGBoost classifier](https://xgboost.readthedocs.io/), as shown in @fig-error. We vary the number of quantiles $Q\in\{4,8,\dots,1024\}$ and test both Secure Aggregation (SA) and Distributed Differential Privacy (DDP) with privacy budgets $\varepsilon\in\{0.1,0.3,1\}$.
 
 ::: {#fig-error layout-ncol=2}
-![](img/error-roc.svg){fig-align="center"}
+![Area Error of ROC curve](img/error-roc.svg){#fig-error-roc fig-align="center"}
 
-![](img/error-pr.svg){fig-align="center"}
+![Area Error of PR curve](img/error-pr.svg){#fig-error-pr fig-align="center"}
 
 Area Error of ROC and PR curves vs. number of quantiles.
 :::
 
 Key observations are as follows:
 
-1. Under SA, Area Error generally decreases as $Q$ increases.
-2. Under DDP, the error initially decreases before reaching a plateau.
-3. PR curves generally have slightly higher Area Error than ROC curves.
-4. Smaller $\varepsilon$ provides stronger privacy but introduces more error.
+- Under SA, Area Error generally decreases as $Q$ increases.
+- Under DDP, the error initially decreases before reaching a plateau.
+- PR curves generally have slightly higher Area Error than ROC curves.
+- Smaller $\varepsilon$ provides stronger privacy but introduces more error.

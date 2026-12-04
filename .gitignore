@@ -1,3 +1,4 @@
+/.vscode/
 /.quarto/
 /_site/
 /_freeze/
@@ -6,3 +7,9 @@
 .DS_Store
 
 **/*.quarto_ipynb
+
+!/_extensions/
+/_extensions/*
+!/_extensions/proj/
+
+/.luarc.json

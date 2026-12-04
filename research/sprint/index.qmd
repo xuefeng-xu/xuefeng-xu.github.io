@@ -1,26 +1,195 @@
 ---
 title: "SPRINT: Scalable Private Retrieval<br> with Indexed Neighbor Trees"
 description: Private nearest neighbor search over vector databases using a tree-indexed structure.
+image: "./img/tree-search.png"
 date: last-modified
 aliases:
   - /sprint.html
-open-graph:
-  description: "{{< meta description >}}"
 about:
   id: heading
   template: jolla
+  links:
+    - text: Paper
+      icon: file-earmark-pdf-fill
+      url: https://arxiv.org/abs/2612.04567
+    - text: Code
+      icon: github
+      url: https://github.com/xuefeng-xu/sprint
+citation:
+  type: article
+  id: Xu2026sprint
+  author:
+    - Xuefeng Xu
+    - Graham Cormode
+    - Hakan Ferhatosmanoglu
+  issued:
+    year: 2026
 ---
 
 :::{#heading}
 :::{.center}
 
-##### {{< var xuefengx >}}$^1$, {{< var grahamc >}}$^2$, {{< var hakanf >}}$^1$
+##### {{< var ppl.xuefengx >}}^1^, {{< var ppl.grahamc >}}^2^, {{< var ppl.hakanf >}}^1^
 
-##### $^1$University of Warwick, $^2$University of Oxford
+##### ^1^{{< var inst.warwick >}}, ^2^{{< var inst.oxford >}}
 
-##### Draft available on request
+##### Preprint 2026
 
 :::
 :::
 
 ##### **TL;DR**: {{< meta description >}}
+
+## Introduction
+
+[Vector databases](https://en.wikipedia.org/wiki/Vector_database) are designed to store and query high-dimensional embeddings representing images, text, audio, and other modalities. They are widely used in modern retrieval systems such as recommendation engines and [retrieval-augmented generation (RAG)](https://en.wikipedia.org/wiki/Retrieval-augmented_generation).
+
+However, querying a vector database may expose sensitive user information, since embeddings often encode personal preferences or private documents. We introduce **SPRINT**, a scalable and private nearest neighbor search method that enables efficient and accurate retrieval while preserving query privacy.
+
+## Problem Definition
+
+@fig-pir illustrates our setting: the server holds a public vector database, and the client wants the top-$k$ neighbors of query $q$ without revealing the query or results. We use the cryptographic primitive called [Private Information Retrieval (PIR)](https://en.wikipedia.org/wiki/Private_information_retrieval).
+
+::: {#fig-pir}
+![](img/pir.svg)
+
+Private Information Retrieval (PIR).
+:::
+
+PIR is more computationally expensive than ordinary retrieval, so private search requires careful design of the index structure and search strategy to balance accuracy and efficiency without compromising privacy.
+
+## Private Search Protocol
+
+@fig-tree-search illustrates the search protocol, which involves two parties: the server and the client. The server holds a hierarchical tree index, and the client uses a greedy beam search strategy.
+
+### Server-Side
+
+- Construct a hierarchical tree index over the dataset.
+- Send the top-level nodes (or more) to the client for caching.
+- Answer PIR queries from the client at each search level.
+
+### Client-Side
+
+- Select promising entry points using cached nodes.
+- Retrieve all children of selected nodes via PIR.
+- Iteratively repeat until reaching the leaf level.
+- Return the top-$k$ nearest candidates to the query.
+
+::: {#fig-tree layout-ncol=2}
+![Search Process](img/tree-search.svg){#fig-tree-search fig-align="center"}
+
+![PIR Cost](img/tree-cost.svg){#fig-tree-cost fig-align="center"}
+
+Balanced hierarchical tree index used in SPRINT.
+:::
+
+## Server-Side Computation Cost
+
+@fig-tree-cost summarizes the PIR cost, which is the sum of the costs at each level. The dominant factor is the level size $n_l$, or the number of vectors stored at that level. We focus on server-side computation cost, which determines the server's latency and throughput.
+
+### Basic PIR Cost
+
+Let $N$ be the dataset size. @tbl-pir-cost shows the asymptotic costs of a single PIR retrieval.
+
+::: {#tbl-pir-cost .list-table .striped .hover aligns="c,c,c"}
+PIR server-side computation cost for a single retrieval.
+
+- - PIR setting
+  - Server-side cost
+  - Description
+
+- - No preprocessing
+  - $\Theta(N)$
+  - Requires a linear scan.
+
+- - Client-side preprocessing
+  - $\tilde{O}(\sqrt{N})$
+  - Sublinear cost.
+:::
+
+### SPRINT Cost
+
+Let $n_l$ be the number of vectors stored at level $l$ and $b$ be the branching factor. At each level, the client selects $w$ nodes and retrieves all their children (i.e., $bw$ vectors) via PIR. @tbl-sprint-cost shows the asymptotic costs of SPRINT with different PIR settings.
+
+::: {#tbl-sprint-cost .list-table .striped .hover aligns="c,c,c"}
+SPRINT server-side computation cost analysis.
+
+- - PIR setting
+  - Per-level cost
+  - Total cost
+
+- - No preprocessing
+  - $\Theta(bwn_l)$
+  - $\Theta(bwN)$
+
+- - Client-side preprocessing
+  - $\tilde{O}(bw\sqrt{n_l})$
+  - $\tilde{O}(bw\sqrt{N})$
+
+- - With batched PIR
+  - $\tilde{O}(\sqrt{bwn_l})$
+  - $\tilde{O}(\sqrt{bwN})$
+:::
+
+These bounds are independent of the number of rounds $h$, since the levels together contain $O(N)$ nodes.
+
+## Search Demonstration
+
+@fig-balance shows an example with $n_0=3$ top-level nodes, branching factor $b=2$, and beam width $w=2$.
+
+- Level 0: Start with cached nodes $\{0, 1, 2\} \rightarrow$ select node $\{0, 2\}$.
+- Level 1: Retrieve nodes $\{0, 1, 4, 5\} \rightarrow$ select nodes $\{1, 4\}$.
+- Level 2: Retrieve nodes $\{2, 3, 8, 9\} \rightarrow$ return the top-$k$ candidates.
+
+::: {#fig-balance}
+![](img/search-balance.svg)
+
+Greedy beam search with width $w=2$.
+:::
+
+Because every selected node's children are retrieved together, SPRINT can pack them into a single longer vector. As @fig-pack shows, this reduces $b$ separate PIR retrievals to one packed retrieval per selected parent.
+
+::: {#fig-pack}
+![](img/pack.svg)
+
+Sibling-vector packing for efficient PIR retrieval.
+:::
+
+## Tree Construction
+
+An imbalanced tree can leak information about the search path. @fig-imbalance shows a case in which the number of children varies between nodes. If one query selects a node with two children and another selects a node with one child, the server can infer which path was taken from the number of retrieved records.
+
+::: {#fig-imbalance}
+![](img/search-imbalance.svg)
+
+Volume-difference leakage caused by uneven branching.
+:::
+
+To prevent this leakage, we enforce a balanced hierarchical tree structure in which all nodes at each level have the same branching factor. To build such a tree from the top down, we use constrained $k$-means clustering to recursively partition the dataset, then add replicated vectors to ensure equal cluster sizes.
+
+## Empirical Evaluation
+
+We measure retrieval accuracy with 10-Recall@10 and efficiency by average server computation time per query on the CIFAR60K dataset. We vary the beam width $w$ and plot the resulting measurements.
+
+::: {#fig-expt layout-ncol=2}
+![Effect of Packing](img/expt-pack.svg){#fig-expt-pack align="center"}
+
+![Effect of Batching](img/expt-batch.svg){#fig-expt-batch align="center"}
+
+Accuracy–efficiency trade-off comparisons.
+:::
+
+@fig-expt-pack shows the effect of packing sibling vectors and compares SPRINT with the prior work [PACMANN](https://eprint.iacr.org/2024/1600). @fig-expt-batch shows the effect of batching multiple PIR queries, which share retrieved vectors and amortize the cost. The main takeaways are:
+
+- SPRINT achieves a better accuracy–efficiency trade-off.
+- Packing siblings into a single vector reduces server computation.
+- Batching queries together reduces amortized cost per query.
+
+## Other Benefits of Tree Structure
+
+Compared to graph-based indexing, the tree structure provides:
+
+- **Lower memory:** Unlike graph indices, balanced trees do not store links between nodes.
+- **Flexible caching:** Caching additional upper levels reduces interaction and improves accuracy.
+- **Tunable rounds:** Increasing top-level nodes $n_0$ or the branching factor $b$ reduces the height $h$.
+- **PIR-friendly:** Each level can be processed independently instead of processing the full dataset.

@@ -235,7 +235,7 @@ ax.set_ylabel("Precision")
 ax.legend(loc="lower left")
 ```
 
-The converted ROCCH dominates the PR space but is clearly non-linear, lying beneath its own linear interpolation (dotted line). This confirms that PR curves cannot be linearly interpolated. Scikit-learn’s [PrecisionRecallDisplay](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.PrecisionRecallDisplay.html) instead uses step-wise interpolation, consistent with [average_precision_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html). This ensures that the area under the PR curve equals the average precision.
+The converted ROCCH dominates the PR space but is clearly non-linear, lying beneath its own linear interpolation (dotted line). This confirms that PR curves cannot be linearly interpolated. Scikit-learn’s [`PrecisionRecallDisplay`](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.PrecisionRecallDisplay.html) instead uses step-wise interpolation, consistent with [`average_precision_score`](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html). This ensures that the area under the PR curve equals the average precision.
 
 ```{python}
 #| label: fig-pr-sklearn

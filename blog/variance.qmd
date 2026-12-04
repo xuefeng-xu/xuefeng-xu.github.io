@@ -139,20 +139,20 @@ Moreover, floating point numbers cannot exactly represent all values, especially
 print(1000000002000000001.0)
 ```
 
-Most systems use the [IEEE 754 standard](https://en.wikipedia.org/wiki/IEEE_754). In double precision (64-bit), numbers have 53 bits of precision, so integers larger than $2^{53}-1$ (9007199254740991) cannot be represented exactly. For example, adding small increments beyond this threshold reveals precision loss:
+Most systems use the [IEEE 754 standard](https://en.wikipedia.org/wiki/IEEE_754). Double-precision (64-bit) floating-point numbers have 53 bits of precision and can represent every integer between $-2^{53}$ and $2^{53}$ exactly. Beyond this range, some integers cannot be represented exactly, so adding a small increment to a large number may not change its floating-point representation:
 
 ```{python}
-print(9007199254740991.0)        # correct
-print(9007199254740991.0 + 1.0)  # still correct
-print(9007199254740991.0 + 2.0)  # wrong
+print(2.0 ** 53 - 1.0)  # correct
+print(2.0 ** 53)        # still correct
+print(2.0 ** 53 + 1.0)  # wrong
 ```
 
 The hex representation makes this clear (note that integers can be exact, but floating-point representations cannot):
 
 ```{python}
-print(hex(9007199254740991))  # exact
-print(hex(9007199254740992))  # exact
-print(hex(9007199254740993))  # last bit lost for floating-point
+print(hex(2 ** 53 - 1))  # exact
+print(hex(2 ** 53))      # exact
+print(hex(2 ** 53 + 1))  # last bit lost for floating-point
 ```
 
 Large numbers like:

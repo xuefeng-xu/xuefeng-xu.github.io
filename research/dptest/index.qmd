@@ -4,8 +4,6 @@ description: Noise-aware differentially private sequential Bayesian A/B testing.
 date: last-modified
 aliases:
   - /dptest.html
-open-graph:
-  description: "{{< meta description >}}"
 about:
   id: heading
   template: jolla
@@ -14,9 +12,9 @@ about:
 :::{#heading}
 :::{.center}
 
-##### {{< var xuefengx >}}$^1$, {{< var joonasj >}}$^2$, {{< var anttih >}}$^2$, {{< var grahamc >}}$^3$
+##### {{< var ppl.xuefengx >}}^1^, {{< var ppl.joonasj >}}^2^, {{< var ppl.anttih >}}^2^, {{< var ppl.grahamc >}}^3^
 
-##### $^1$University of Warwick, $^2$University of Helsinki, $^3$University of Oxford
+##### ^1^{{< var inst.warwick >}}, ^2^{{< var inst.helsinki >}}, ^3^{{< var inst.oxford >}}
 
 ##### Draft available on request
 

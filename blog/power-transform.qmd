@@ -290,7 +290,7 @@ def log_var_yeojohnson(x, lmb):
             return np.log(np.var(np.log1p(-x)))
         return log_var((2 - lmb) * np.log1p(-x)) - 2 * np.log(abs(2 - lmb))
 
-    else:  # mixed positive and negtive data
+    else:  # mixed positive and negative data
         logyj = np.zeros_like(x, dtype=np.complex128)
         pos = x >= 0
 
@@ -362,7 +362,7 @@ def boxcox_inv_lmbda(x, y):
 ```
 
 ```{python}
-def boxcox_constranined_lmax(lmax, x, ymax):
+def boxcox_constrained_lmax(lmax, x, ymax):
     # x > 1, boxcox(x) > 0; x < 1, boxcox(x) < 0
     xmin, xmax = min(x), max(x)
     if xmin >= 1:
@@ -381,27 +381,27 @@ def boxcox_constranined_lmax(lmax, x, ymax):
 This method can be verified by testing different values for $y_{\max}$:
 
 ```{python}
-def verify_boxcox_constranined_lmax(x):
+def verify_boxcox_constrained_lmax(x):
     np.set_printoptions(precision=3)
     lmax = max_llf(x, llf=boxcox_llf)
     for ymax in [1e300, 1e100, 1e30, 1e10]:
-        l = boxcox_constranined_lmax(lmax, x, ymax)
+        l = boxcox_constrained_lmax(lmax, x, ymax)
         print(boxcox(x, l))
 ```
 
 ```{python}
 # Positive overflow
 x = np.array([10, 10, 10, 9.9])
-verify_boxcox_constranined_lmax(x)
+verify_boxcox_constrained_lmax(x)
 ```
 
 ```{python}
 # Negative overflow
 x = np.array([0.1, 0.1, 0.1, 0.101])
-verify_boxcox_constranined_lmax(x)
+verify_boxcox_constrained_lmax(x)
 ```
 
-The constrained optimization approach can also be extended to Yeo-Johnson, ensures overflow-free transformations even for extreme values.
+The constrained optimization approach can also be extended to Yeo-Johnson, ensuring overflow-free transformations even for extreme values.
 
 ```{python}
 #| code-fold: true
@@ -413,7 +413,7 @@ def yeojohnson_inv_lmbda(x, y):
         num = lambertw(((1 - x) ** (1 / y) * np.log1p(-x)) / y, k=-1)
         return -1 / y + 2 + np.real(num / np.log1p(-x))
 
-def yeojohnson_constranined_lmax(lmax, x, ymax):
+def yeojohnson_constrained_lmax(lmax, x, ymax):
     # x > 0, yeojohnson(x) > 0; x < 0, yeojohnson(x) < 0
     xmin, xmax = min(x), max(x)
     if xmin >= 0:

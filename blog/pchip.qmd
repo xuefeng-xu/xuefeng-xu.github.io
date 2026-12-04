@@ -17,7 +17,7 @@ Piecewise Cubic Hermite Interpolating Polynomial (PCHIP) is a cubic spline-based
 
 ## PCHIP Example
 
-Given $n$ data points $(x_1,y_1),\dots,(x_n,y_n)$ with $x_1<\cdots<x_n$, where $y$ is monotonic (either $y_i\le y_{i+1}$ or $y_{i+1}\ge y_i$). The easiest interpolation method which preserves monotonicity is linear interpolation. However, it is not smooth. Polynomial interpolation is smooth but may introduce overshoots, violating monotonicity.
+Given $n$ data points $(x_1,y_1),\dots,(x_n,y_n)$ with $x_1<\cdots<x_n$, where $y$ is monotonic (either $y_i\le y_{i+1}$ or $y_i\ge y_{i+1}$). The easiest interpolation method which preserves monotonicity is linear interpolation. However, it is not smooth. Polynomial interpolation is smooth but may introduce overshoots, violating monotonicity. @fig-linear-cubic illustrates linear and cubic interpolation.
 
 ```{python}
 def plot_interp(interp_func, x, y):
@@ -55,9 +55,9 @@ plot_interp(cubic_interp, x, y)
 Linear Interpolation vs. Cubic Interpolation
 :::
 
-One of the most effective interpolation methods that preserves monotonicity while maintaining smoothness is PCHIP. Some people also refer to it as shape-preserving cubic interpolation. The following figures illustrate PCHIP interpolation, where it also appliable to non-monotonic data points.
+One of the most effective interpolation methods that preserves monotonicity while maintaining smoothness is PCHIP. Some people also refer to it as shape-preserving cubic interpolation. The following figures illustrate PCHIP interpolation, which is also applicable to non-monotonic data points. @fig-pchip shows PCHIP interpolation.
 
-::: {#fig-linear-cubic layout-ncol=2}
+::: {#fig-pchip layout-ncol=2}
 ```{python}
 #| label: fig-pchip-monotone
 #| fig-cap: "PCHIP on Monotone Data"
@@ -117,7 +117,7 @@ Thus, computing derivatives $d_1,\dots,d_n$ determines $c_0,c_1,c_2,c_3$ for eac
 
 ## Derivative Formula
 
-The derivative $d_i$ is computed using local information from three neighboring points $\{(x_{i-1},y_{i-1}),(x_i,y_i),(x_{i+1},y_{i+1})\}$. Replaceing with the slopes $s_{i-1}$ and $s_i$, and step sizes $h_{i-1}$ and $h_i$, the formula is [@Fritsch1984]:
+The derivative $d_i$ is computed using local information from three neighboring points $\{(x_{i-1},y_{i-1}),(x_i,y_i),(x_{i+1},y_{i+1})\}$. Using the slopes $s_{i-1}$ and $s_i$, and step sizes $h_{i-1}$ and $h_i$, the formula is [@Fritsch1984]:
 
 $$
 d_i=G(s_{i-1},s_i,h_{i-1},h_i)=
@@ -268,7 +268,7 @@ $$
 \frac{\alpha_i+2\beta_i-3}{\alpha_i+\beta_i-2}\ge0
 \land
 \phi(\alpha_i,\beta_i)\ge0
-$$ {#eq-monotone-cond-2}
+$$ {#eq-monotone-cond-3}
 
 @fig-monotone-region illustrates these conditions: Condition (i) — blue, Condition (ii) — green, Condition (iii) — red.
 
