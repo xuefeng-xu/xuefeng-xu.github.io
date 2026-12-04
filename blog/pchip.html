@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.12.3">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -68,6 +68,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -83,6 +84,26 @@ div.csl-right-inline {
 }
 div.csl-indent {
   margin-left: 2em;
+}@media print {
+  html {
+    color-scheme: light only;
+  }
+  html, body, pre, code {
+    background-color: transparent;
+  }
+  body, a, a:visited, blockquote {
+    color: black;
+  }
+  pre, code {
+    padding: 0;
+  }
+  p, h2, h3 {
+    orphans: 3;
+    widows: 3;
+  }
+  h2, h3, h4 {
+    page-break-after: avoid;
+  }
 }</style>
 
 
@@ -96,21 +117,22 @@ div.csl-indent {
 <link href="../img/goose.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-7749293871c339a7c6910f03739b02b3.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/quarto-axe/axe.min.js"></script>
 <script src="../site_libs/quarto-axe/axe-check.js" type="module"></script>
 <script id="quarto-axe-checker-options" type="text/plain">dHJ1ZQ==</script>
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-306a71d23513db73bc208cb2cc005136.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-7a7a7e64bc2a23f141cc9cfc011b9533.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-306a71d23513db73bc208cb2cc005136.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7ec610fc07a0595a4f4e663b35fb16e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f4a507c02aac1e8bd80acbe81a5fe431.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7ec610fc07a0595a4f4e663b35fb16e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -203,8 +225,6 @@ window.Quarto = {
 <meta name="twitter:title" content="Monotone Piecewise Cubic Interpolation – Xuefeng Xu">
 <meta name="twitter:description" content="Shape-preserving interpolation method that preserves monotonicity and avoids overshoots.">
 <meta name="twitter:image" content="https://xuefeng-xu.github.io/blog/pchip_files/figure-html/fig-monotone-region-output-1.png">
-<meta name="twitter:image-height" content="607">
-<meta name="twitter:image-width" content="647">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="citation_title" content="Monotone Piecewise Cubic Interpolation">
 <meta name="citation_author" content="Xuefeng Xu">
@@ -214,32 +234,12 @@ window.Quarto = {
 <meta name="citation_online_date" content="2025-03-13">
 <meta name="citation_fulltext_html_url" content="https://xuefeng-xu.github.io/blog/pchip.html">
 <meta name="citation_language" content="en">
-<meta name="citation_reference" content="citation_title=A method for constructing local monotone piecewise cubic interpolants;,citation_author=F. N. Fritsch;,citation_author=J. Butland;,citation_publication_date=1984;,citation_cover_date=1984;,citation_year=1984;,citation_issue=2;,citation_doi=10.1137/0905021;,citation_volume=5;,citation_journal_title=SIAM Journal on Scientific and Statistical Computing;">
-<meta name="citation_reference" content="citation_title=Monotone piecewise cubic interpolation;,citation_author=F. N. Fritsch;,citation_author=R. E. Carlson;,citation_publication_date=1980;,citation_cover_date=1980;,citation_year=1980;,citation_issue=2;,citation_doi=10.1137/0717021;,citation_volume=17;,citation_journal_title=SIAM Journal on Numerical Analysis;">
-<meta name="citation_reference" content="citation_title=Numerical computing with matlab;,citation_author=Cleve B. Moler;,citation_publication_date=2004;,citation_cover_date=2004;,citation_year=2004;,citation_doi=10.1137/1.9780898717952.ch3;">
-<meta name="citation_reference" content="citation_title=An analysis of transformations;,citation_author=G. E. P. Box;,citation_author=D. R. Cox;,citation_publication_date=1964-12;,citation_cover_date=1964-12;,citation_year=1964;,citation_issue=2;,citation_doi=10.1111/j.2517-6161.1964.tb00553.x;,citation_volume=26;,citation_journal_title=Journal of the Royal Statistical Society: Series B (Methodological);">
-<meta name="citation_reference" content="citation_title=Concavity of box-cox log-likelihood function;,citation_author=Elies Kouider;,citation_author=Hanfeng Chen;,citation_publication_date=1995;,citation_cover_date=1995;,citation_year=1995;,citation_issue=2;,citation_doi=10.1016/0167-7152(94)00219-X;,citation_volume=25;,citation_journal_title=Statistics &amp;amp;amp; Probability Letters;">
-<meta name="citation_reference" content="citation_title=A new family of power transformations to reduce skewness or approximate normality;,citation_author=In-Kwon Yeo;,citation_publication_date=1997;,citation_cover_date=1997;,citation_year=1997;,citation_fulltext_html_url=https://www.proquest.com/openview/b7835693052aecd65e635d39a6bd099a/;,citation_dissertation_institution=The University of Wisconsin-Madison;">
-<meta name="citation_reference" content="citation_title=A new family of power transformations to improve normality or symmetry;,citation_author=In‐Kwon Yeo;,citation_author=Richard A. Johnson;,citation_publication_date=2000-12;,citation_cover_date=2000-12;,citation_year=2000;,citation_issue=4;,citation_doi=10.1093/biomet/87.4.954;,citation_volume=87;,citation_journal_title=Biometrika;">
-<meta name="citation_reference" content="citation_title=Modern applied statistics with s;,citation_author=W. N. Venables;,citation_author=B. D. Ripley;,citation_publication_date=2002;,citation_cover_date=2002;,citation_year=2002;,citation_fulltext_html_url=https://www.stats.ox.ac.uk/pub/MASS4/;,citation_doi=10.32614/CRAN.package.MASS;">
-<meta name="citation_reference" content="citation_title=Algorithms for minimization without derivatives;,citation_author=Richard P. Brent;,citation_publication_date=2013;,citation_cover_date=2013;,citation_year=2013;,citation_isbn=9780486143682;,citation_series_title=Dover books on mathematics;">
-<meta name="citation_reference" content="citation_title=SecureFedYJ: A safe feature gaussianization protocol for federated learning;,citation_author=Tanguy Marchand;,citation_author=Boris Muzellec;,citation_author=Constance Béguier;,citation_author=Jean Ogier du Terrail;,citation_author=Mathieu Andreux;,citation_publication_date=2022;,citation_cover_date=2022;,citation_year=2022;,citation_doi=10.48550/arXiv.2210.01639;,citation_volume=35;,citation_conference_title=Advances in neural information processing systems;,citation_conference=Curran Associates, Inc.;">
-<meta name="citation_reference" content="citation_title=BUG: Fix overflow in stats.yeojohnson;,citation_author=Matt Haberland;,citation_publication_date=2023-07;,citation_cover_date=2023-07;,citation_year=2023;,citation_fulltext_html_url=https://github.com/scipy/scipy/pull/18852#issuecomment-1657858886;">
-<meta name="citation_reference" content="citation_title=Robust classification for imprecise environments;,citation_author=Foster J. Provost;,citation_author=Tom Fawcett;,citation_publication_date=2001;,citation_cover_date=2001;,citation_year=2001;,citation_issue=3;,citation_doi=10.1023/A:1007601015854;,citation_volume=42;,citation_journal_title=Machine Learning;">
-<meta name="citation_reference" content="citation_title=The relationship between precision-recall and ROC curves;,citation_author=Jesse Davis;,citation_author=Mark Goadrich;,citation_publication_date=2006;,citation_cover_date=2006;,citation_year=2006;,citation_doi=10.1145/1143844.1143874;,citation_conference_title=Proceedings of the 23rd international conference on machine learning;,citation_conference=Association for Computing Machinery;,citation_series_title=ICML ’06;">
-<meta name="citation_reference" content="citation_title=An introduction to ROC analysis;,citation_author=Tom Fawcett;,citation_publication_date=2006;,citation_cover_date=2006;,citation_year=2006;,citation_issue=8;,citation_doi=10.1016/j.patrec.2005.10.010;,citation_volume=27;,citation_journal_title=Pattern Recognition Letters;">
-<meta name="citation_reference" content="citation_title=Precision-recall-gain curves: PR analysis done right;,citation_author=Peter Flach;,citation_author=Meelis Kull;,citation_publication_date=2015;,citation_cover_date=2015;,citation_year=2015;,citation_fulltext_html_url=http://papers.nips.cc/paper/by-source-2015-535;,citation_volume=28;,citation_conference_title=Advances in neural information processing systems;,citation_conference=Curran Associates, Inc.;">
-<meta name="citation_reference" content="citation_title=The effect of class imbalance on precision-recall curves;,citation_author=Christopher K. I. Williams;,citation_publication_date=2021-04;,citation_cover_date=2021-04;,citation_year=2021;,citation_issue=4;,citation_doi=10.1162/neco_a_01362;,citation_volume=33;,citation_journal_title=Neural Computation;">
-<meta name="citation_reference" content="citation_title=Note on a method for calculating corrected sums of squares and products;,citation_author=B. P. Welford;,citation_publication_date=1962;,citation_cover_date=1962;,citation_year=1962;,citation_issue=3;,citation_doi=10.1080/00401706.1962.10490022;,citation_volume=4;,citation_journal_title=Technometrics;,citation_publisher=ASA Website;">
-<meta name="citation_reference" content="citation_title=Comparison of several algorithms for computing sample means and variances;,citation_author=Robert F. Ling;,citation_publication_date=1974;,citation_cover_date=1974;,citation_year=1974;,citation_issue=348;,citation_doi=10.1080/01621459.1974.10480219;,citation_volume=69;,citation_journal_title=Journal of the American Statistical Association;,citation_publisher=ASA Website;">
-<meta name="citation_reference" content="citation_title=Updating formulae and a pairwise algorithm for computing sample variances;,citation_author=T. F. Chan;,citation_author=G. H. Golub;,citation_author=R. J. LeVeque;,citation_publication_date=1982;,citation_cover_date=1982;,citation_year=1982;,citation_doi=10.1007/978-3-642-51461-6_3;,citation_conference_title=COMPSTAT 1982 5th symposium held at toulouse 1982;,citation_conference=Physica-Verlag HD;">
-<meta name="citation_reference" content="citation_title=Algorithms for computing the sample variance: Analysis and recommendations;,citation_author=Tony F. Chan;,citation_author=Gene H. Golub;,citation_author=Randall J. Leveque;,citation_publication_date=1983;,citation_cover_date=1983;,citation_year=1983;,citation_issue=3;,citation_doi=10.1080/00031305.1983.10483115;,citation_volume=37;,citation_journal_title=The American Statistician;,citation_publisher=ASA Website;">
-<meta name="citation_reference" content="citation_title=Speeding up the xbox recommender system using a euclidean transformation for inner-product spaces;,citation_author=Yoram Bachrach;,citation_author=Yehuda Finkelstein;,citation_author=Ran Gilad-Bachrach;,citation_author=Liran Katzir;,citation_author=Noam Koenigstein;,citation_author=Nir Nice;,citation_author=Ulrich Paquet;,citation_publication_date=2014;,citation_cover_date=2014;,citation_year=2014;,citation_doi=10.1145/2645710.2645741;,citation_conference_title=Proceedings of the 8th ACM conference on recommender systems;,citation_conference=Association for Computing Machinery;,citation_series_title=RecSys ’14;">
-<meta name="citation_reference" content="citation_title=The faiss library;,citation_author=Matthijs Douze;,citation_author=Alexandr Guzhva;,citation_author=Chengqi Deng;,citation_author=Jeff Johnson;,citation_author=Gergely Szilvasy;,citation_author=Pierre-Emmanuel Mazaré;,citation_author=Maria Lomeli;,citation_author=Lucas Hosseini;,citation_author=Hervé Jégou;,citation_publication_date=2025;,citation_cover_date=2025;,citation_year=2025;,citation_fulltext_html_url=https://arxiv.org/abs/2401.08281;">
-<meta name="citation_reference" content="citation_title=Non-metric similarity graphs for maximum inner product search;,citation_author=Stanislav Morozov;,citation_author=Artem Babenko;,citation_publication_date=2018;,citation_cover_date=2018;,citation_year=2018;,citation_fulltext_html_url=http://papers.nips.cc/paper/by-source-2018-2294;,citation_conference_title=Proceedings of the 32nd international conference on neural information processing systems;,citation_conference=Curran Associates Inc.;,citation_series_title=NIPS’18;">
+<meta name="citation_reference" content="citation_title=A method for constructing local monotone piecewise cubic interpolants; citation_author=F. N. Fritsch; citation_author=J. Butland; citation_publication_date=1984; citation_cover_date=1984; citation_year=1984; citation_issue=2; citation_doi=10.1137/0905021; citation_volume=5; citation_firstpage=300; citation_lastpage=304; citation_journal_title=SIAM Journal on Scientific and Statistical Computing;">
+<meta name="citation_reference" content="citation_title=Monotone piecewise cubic interpolation; citation_author=F. N. Fritsch; citation_author=R. E. Carlson; citation_publication_date=1980; citation_cover_date=1980; citation_year=1980; citation_issue=2; citation_doi=10.1137/0717021; citation_volume=17; citation_firstpage=238; citation_lastpage=246; citation_journal_title=SIAM Journal on Numerical Analysis;">
+<meta name="citation_reference" content="citation_title=Numerical computing with matlab; citation_author=Cleve B. Moler; citation_publication_date=2004; citation_cover_date=2004; citation_year=2004; citation_doi=10.1137/1.9780898717952.ch3;">
 </head>
 
-<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -262,6 +262,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -291,13 +292,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -392,6 +399,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -401,6 +409,7 @@ window.Quarto = {
         return;
       const alternate = e.matches
       toggleColorMode(alternate);
+      refreshSafariScrollbar();
       localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
       toggleGiscusIfUsed(alternate, darkModeDefault);
     });
@@ -414,15 +423,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Xuefeng Xu</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -462,8 +470,9 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -507,8 +516,8 @@ window.Quarto = {
   
   </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
@@ -538,7 +547,7 @@ window.Quarto = {
 </div></div>
     </div>
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content">
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 
 
@@ -548,8 +557,8 @@ window.Quarto = {
 <p>Piecewise Cubic Hermite Interpolating Polynomial (PCHIP) is a cubic spline-based interpolation method designed to preserve monotonicity. See <a href="https://mathworks.com/help/matlab/ref/pchip.html">MATLAB</a> or <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.PchipInterpolator.html">SciPy</a> for the implementation details.</p>
 <section id="pchip-example" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="pchip-example"><span class="header-section-number">1</span> PCHIP Example</h2>
-<p>Given <span class="math inline">n</span> data points <span class="math inline">(x_1,y_1),\dots,(x_n,y_n)</span> with <span class="math inline">x_1&lt;\cdots&lt;x_n</span>, where <span class="math inline">y</span> is monotonic (either <span class="math inline">y_i\le y_{i+1}</span> or <span class="math inline">y_{i+1}\ge y_i</span>). The easiest interpolation method which preserves monotonicity is linear interpolation. However, it is not smooth. Polynomial interpolation is smooth but may introduce overshoots, violating monotonicity.</p>
-<div id="92a5d0ca" class="cell" data-execution_count="1">
+<p>Given <span class="math inline">n</span> data points <span class="math inline">(x_1,y_1),\dots,(x_n,y_n)</span> with <span class="math inline">x_1&lt;\cdots&lt;x_n</span>, where <span class="math inline">y</span> is monotonic (either <span class="math inline">y_i\le y_{i+1}</span> or <span class="math inline">y_i\ge y_{i+1}</span>). The easiest interpolation method which preserves monotonicity is linear interpolation. However, it is not smooth. Polynomial interpolation is smooth but may introduce overshoots, violating monotonicity. <a href="#fig-linear-cubic" class="quarto-xref">Figure&nbsp;1</a> illustrates linear and cubic interpolation.</p>
+<div id="582e5855" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_interp(interp_func, x, y):</span>
@@ -617,7 +626,7 @@ Figure&nbsp;1: Linear Interpolation vs.&nbsp;Cubic Interpolation
 </figcaption>
 </figure>
 </div>
-<p>One of the most effective interpolation methods that preserves monotonicity while maintaining smoothness is PCHIP. Some people also refer to it as shape-preserving cubic interpolation. The following figures illustrate PCHIP interpolation, where it also appliable to non-monotonic data points.</p>
+<p>One of the most effective interpolation methods that preserves monotonicity while maintaining smoothness is PCHIP. Some people also refer to it as shape-preserving cubic interpolation. The following figures illustrate PCHIP interpolation, which is also applicable to non-monotonic data points. <a href="#fig-pchip" class="quarto-xref">Figure&nbsp;2</a> shows PCHIP interpolation.</p>
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.interpolate <span class="im">import</span> PchipInterpolator</span>
@@ -633,16 +642,16 @@ Figure&nbsp;1: Linear Interpolation vs.&nbsp;Cubic Interpolation
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>pchip_interp <span class="op">=</span> PchipInterpolator(x, y)</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>plot_interp(pchip_interp, x, y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="fig-linear-cubic" class="quarto-layout-panel">
+<div id="fig-pchip" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-linear-cubic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div aria-describedby="fig-pchip-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
-<div id="cell-fig-pchip-monotone" class="cell quarto-layout-cell-subref quarto-layout-cell" data-execution_count="4" data-ref-parent="fig-linear-cubic" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="cell-output cell-output-display quarto-layout-cell-subref" data-ref-parent="fig-linear-cubic">
+<div id="cell-fig-pchip-monotone" class="cell quarto-layout-cell-subref quarto-layout-cell" data-execution_count="4" data-ref-parent="fig-pchip" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="cell-output cell-output-display quarto-layout-cell-subref" data-ref-parent="fig-pchip">
 <div id="fig-pchip-monotone" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-pchip-monotone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="pchip_files/figure-html/fig-pchip-monotone-output-1.png" data-ref-parent="fig-linear-cubic" width="290" height="282" class="figure-img">
+<img src="pchip_files/figure-html/fig-pchip-monotone-output-1.png" data-ref-parent="fig-pchip" width="290" height="282" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-pchip-monotone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (a) PCHIP on Monotone Data
@@ -651,12 +660,12 @@ Figure&nbsp;1: Linear Interpolation vs.&nbsp;Cubic Interpolation
 </div>
 </div>
 </div>
-<div id="cell-fig-pchip-nonmonotone" class="cell quarto-layout-cell-subref quarto-layout-cell" data-execution_count="5" data-ref-parent="fig-linear-cubic" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="cell-output cell-output-display quarto-layout-cell-subref" data-ref-parent="fig-linear-cubic">
+<div id="cell-fig-pchip-nonmonotone" class="cell quarto-layout-cell-subref quarto-layout-cell" data-execution_count="5" data-ref-parent="fig-pchip" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="cell-output cell-output-display quarto-layout-cell-subref" data-ref-parent="fig-pchip">
 <div id="fig-pchip-nonmonotone" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-pchip-nonmonotone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="pchip_files/figure-html/fig-pchip-nonmonotone-output-1.png" data-ref-parent="fig-linear-cubic" width="290" height="282" class="figure-img">
+<img src="pchip_files/figure-html/fig-pchip-nonmonotone-output-1.png" data-ref-parent="fig-pchip" width="290" height="282" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-pchip-nonmonotone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (b) PCHIP on Non-Monotone Data
@@ -667,7 +676,7 @@ Figure&nbsp;1: Linear Interpolation vs.&nbsp;Cubic Interpolation
 </div>
 </div>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-linear-cubic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pchip-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: PCHIP Interpolation on Monotone and Non-Monotone Data
 </figcaption>
 </figure>
@@ -676,148 +685,106 @@ Figure&nbsp;2: PCHIP Interpolation on Monotone and Non-Monotone Data
 <section id="interpolation-function" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="interpolation-function"><span class="header-section-number">2</span> Interpolation Function</h2>
 <p>How to ensure cubic interpolation preserves monotonicity? Let’s define some notations first. For each interval <span class="math inline">[x_i,x_{i+1}]</span> (<span class="math inline">i=1,\dots,n-1</span>), define the step size <span class="math inline">h_i</span> and slope <span class="math inline">s_i</span> as:</p>
-<p><span id="eq-h-s"><span class="math display">
-h_i=x_{i+1}-x_i,\ s_i=\frac{y_{i+1}-y_i}{h_i}
-\tag{1}</span></span></p>
+<p><span id="eq-h-s"><span class="math display">h_i=x_{i+1}-x_i,\ s_i=\frac{y_{i+1}-y_i}{h_i} \tag{1}</span></span></p>
 <p>For <span class="math inline">x_i&lt;x&lt;x_{i+1}</span>, the interpolation function <span class="math inline">f(x)</span> is a cubic polynomial:</p>
-<p><span id="eq-cubic-poly"><span class="math display">
-f(x)=c_0+c_1(x-x_i)+c_2(x-x_i)^2+c_3(x-x_i)^3
-\tag{2}</span></span></p>
+<p><span id="eq-cubic-poly"><span class="math display">f(x)=c_0+c_1(x-x_i)+c_2(x-x_i)^2+c_3(x-x_i)^3 \tag{2}</span></span></p>
 <p>satisfying:</p>
-<p><span id="eq-cubic-poly-cond"><span class="math display">
-\begin{align*}
+<p><span id="eq-cubic-poly-cond"><span class="math display">\begin{align*}
 f(x_i)&amp;=y_i, &amp;f(x_{i+1})&amp;=y_{i+1}\\
 f'(x_i)&amp;=d_i, &amp;f'(x_{i+1})&amp;=d_{i+1}
-\end{align*}
-\tag{3}</span></span></p>
+\end{align*} \tag{3}</span></span></p>
 <p>Solving for the coefficients:</p>
-<p><span id="eq-cubic-poly-coef"><span class="math display">
-\begin{align*}
+<p><span id="eq-cubic-poly-coef"><span class="math display">\begin{align*}
 c_0&amp;=y_i, &amp;c_2&amp;=\frac{3s_i-2d_i-d_{i+1}}{h_i}\\
 c_1&amp;=d_i, &amp;c_3&amp;=\frac{-2s_i+d_i+d_{i+1}}{h_i^2}\\
-\end{align*}
-\tag{4}</span></span></p>
+\end{align*} \tag{4}</span></span></p>
 <p>Thus, computing derivatives <span class="math inline">d_1,\dots,d_n</span> determines <span class="math inline">c_0,c_1,c_2,c_3</span> for each interval.</p>
 </section>
 <section id="derivative-formula" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="derivative-formula"><span class="header-section-number">3</span> Derivative Formula</h2>
-<p>The derivative <span class="math inline">d_i</span> is computed using local information from three neighboring points <span class="math inline">\{(x_{i-1},y_{i-1}),(x_i,y_i),(x_{i+1},y_{i+1})\}</span>. Replaceing with the slopes <span class="math inline">s_{i-1}</span> and <span class="math inline">s_i</span>, and step sizes <span class="math inline">h_{i-1}</span> and <span class="math inline">h_i</span>, the formula is <span class="citation" data-cites="Fritsch1984">(<a href="#ref-Fritsch1984" role="doc-biblioref">Fritsch and Butland 1984</a>)</span>:</p>
-<p><span id="eq-d"><span class="math display">
-d_i=G(s_{i-1},s_i,h_{i-1},h_i)=
+<p>The derivative <span class="math inline">d_i</span> is computed using local information from three neighboring points <span class="math inline">\{(x_{i-1},y_{i-1}),(x_i,y_i),(x_{i+1},y_{i+1})\}</span>. Using the slopes <span class="math inline">s_{i-1}</span> and <span class="math inline">s_i</span>, and step sizes <span class="math inline">h_{i-1}</span> and <span class="math inline">h_i</span>, the formula is <span class="citation" data-cites="Fritsch1984">(<a href="#ref-Fritsch1984" role="doc-biblioref">Fritsch &amp; Butland, 1984</a>)</span>:</p>
+<p><span id="eq-d"><span class="math display">d_i=G(s_{i-1},s_i,h_{i-1},h_i)=
 \begin{cases}
 \frac{s_{i-1}s_i}{rs_i+(1-r)s_{i-1}} &amp; \mathrm{if~}s_{i-1}s_i&gt;0, \\
 0 &amp; \text{otherwise} &amp;
-\end{cases}
-\tag{5}</span></span></p>
+\end{cases} \tag{5}</span></span></p>
 <p>where the ratio <span class="math inline">r</span> (<span class="math inline">1/3&lt;r&lt;2/3</span>) is given by:</p>
-<p><span id="eq-r"><span class="math display">
-\begin{align*}
+<p><span id="eq-r"><span class="math display">\begin{align*}
 r&amp;=\frac{h_{i-1}+2h_i}{3h_{i-1}+3h_i} \\
 &amp;=\frac{1}{3}\left(1+\frac{h_i}{h_{i-1}+h_i}\right)
-\end{align*}
-\tag{6}</span></span></p>
+\end{align*} \tag{6}</span></span></p>
 <p>If <span class="math inline">s_{i-1}</span> and <span class="math inline">s_i</span> have opposite signs (indicating non-monotonicity) or one is zero, then <span class="math inline">d_i=0</span>. Otherwise, <span class="math inline">d_i</span> is a weighted harmonic mean:</p>
-<p><span id="eq-harmonic-mean"><span class="math display">
-\frac{1}{d_i}=\frac{r}{s_{i-1}}+\frac{1-r}{s_i}
-\tag{7}</span></span></p>
-<p>For derivatives <span class="math inline">d_1</span> and <span class="math inline">d_n</span>, they are computed separately <span class="citation" data-cites="Moler2004">(<a href="#ref-Moler2004" role="doc-biblioref">Moler 2004, chap. 3</a>)</span>. For <span class="math inline">d_1</span>:</p>
-<p><span id="eq-d1"><span class="math display">
-d_1=
+<p><span id="eq-harmonic-mean"><span class="math display">\frac{1}{d_i}=\frac{r}{s_{i-1}}+\frac{1-r}{s_i} \tag{7}</span></span></p>
+<p>For derivatives <span class="math inline">d_1</span> and <span class="math inline">d_n</span>, they are computed separately <span class="citation" data-cites="Moler2004">(<a href="#ref-Moler2004" role="doc-biblioref">Moler, 2004, Chapter 3</a>)</span>. For <span class="math inline">d_1</span>:</p>
+<p><span id="eq-d1"><span class="math display">d_1=
 \begin{cases}
 0 &amp; \mathrm{if~}\text{sgn}(\hat{d}_1)\neq \text{sgn}(s_1), \\
 3s_1 &amp; \mathrm{if~}\text{sgn}(s_1)\neq \text{sgn}(s_2) \land|\hat{d}_1|&gt;3|s_1|,\\
 \hat{d}_1 &amp; \text{otherwise} &amp;
-\end{cases}
-\tag{8}</span></span></p>
+\end{cases} \tag{8}</span></span></p>
 <p>where:</p>
-<p><span id="eq-hat-d1"><span class="math display">
-\hat{d}_1=\frac{(2h_1+h_2)s_1 - h_1s_2}{{h_1+h_2}}
-\tag{9}</span></span></p>
+<p><span id="eq-hat-d1"><span class="math display">\hat{d}_1=\frac{(2h_1+h_2)s_1 - h_1s_2}{{h_1+h_2}} \tag{9}</span></span></p>
 <p>A quadratic polynomial <span class="math inline">\hat{f}(x)=\hat{c}_0+\hat{c}_1x+\hat{c}_2x^2</span> is fit through the first three points, and <span class="math inline">\hat{d}_1=\hat{f}'(x_1)</span>. Additional rules are then added to preserve monotonicity. Similar procedures apply for <span class="math inline">d_n</span>.</p>
 </section>
 <section id="monotonicity-conditions" class="level2" data-number="4">
 <h2 data-number="4" class="anchored" data-anchor-id="monotonicity-conditions"><span class="header-section-number">4</span> Monotonicity Conditions</h2>
 <p>To ensure monotonicity, the derivatives <span class="math inline">d_i</span> must satisfy certain conditions. Define:</p>
-<p><span id="eq-alpha-beta"><span class="math display">
-\alpha_i=\frac{d_i}{s_i},\
-\beta_i=\frac{d_{i+1}}{s_i}
-\tag{10}</span></span></p>
+<p><span id="eq-alpha-beta"><span class="math display">\alpha_i=\frac{d_i}{s_i},\
+\beta_i=\frac{d_{i+1}}{s_i} \tag{10}</span></span></p>
 <div id="lem-monotone-cond" class="theorem lemma">
-<p><span class="theorem-title"><strong>Lemma 1</strong></span> A sufficient condition for monotonicity is <span class="citation" data-cites="Fritsch1980">(<a href="#ref-Fritsch1980" role="doc-biblioref">Fritsch and Carlson 1980</a>)</span>:</p>
-<p><span id="eq-monotone-cond"><span class="math display">
-\alpha_i,\beta_i\ge0
+<p><span class="theorem-title"><strong>Lemma 1</strong></span> A sufficient condition for monotonicity is <span class="citation" data-cites="Fritsch1980">(<a href="#ref-Fritsch1980" role="doc-biblioref">Fritsch &amp; Carlson, 1980</a>)</span>:</p>
+<p><span id="eq-monotone-cond"><span class="math display">\alpha_i,\beta_i\ge0
 \land
 \left(
 \alpha_i,\beta_i\le3
 \lor
 \phi(\alpha_i,\beta_i)\ge0
-\right)
-\tag{11}</span></span></p>
+\right) \tag{11}</span></span></p>
 <p>where:</p>
-<p><span id="eq-phi-alpha-beta"><span class="math display">
-\phi(\alpha,\beta)=\alpha-\frac{(2\alpha+\beta-3)^2}{3(\alpha+\beta-2)}
-\tag{12}</span></span></p>
+<p><span id="eq-phi-alpha-beta"><span class="math display">\phi(\alpha,\beta)=\alpha-\frac{(2\alpha+\beta-3)^2}{3(\alpha+\beta-2)} \tag{12}</span></span></p>
 </div>
 <p>To verify <a href="#eq-d" class="quarto-xref">Equation&nbsp;5</a> and <a href="#eq-d1" class="quarto-xref">Equation&nbsp;8</a> satisfy the monotonicity condition, we analyze them separately. If <span class="math inline">s_{i-1}s_i&gt;0</span>, then <span class="math inline">\alpha_i&gt;0</span>; otherwise, <span class="math inline">\alpha_i=0</span>. Since the ratio <span class="math inline">r</span> satisfies <span class="math inline">1/3&lt;r&lt;2/3</span>, <span class="math inline">\alpha_i</span> is upper-bounded by 3:</p>
-<p><span id="eq-alpha-ub"><span class="math display">
-\begin{align*}
+<p><span id="eq-alpha-ub"><span class="math display">\begin{align*}
 \alpha_i
 &amp;=\frac{1}{rs_i/s_{i-1}+(1-r)} \\
 &amp;&lt;\frac{1}{1-r}&lt;3
-\end{align*}
-\tag{13}</span></span></p>
+\end{align*} \tag{13}</span></span></p>
 <p>For endpoint <span class="math inline">\alpha_1</span>, we only need to show the condition of <span class="math inline">\text{sgn}(\hat{d}_1)=\text{sgn}(s_1)=\text{sgn}(s_2)</span>, since other conditions already lie within the region <span class="math inline">[0,3]</span>.</p>
-<p><span id="eq-alpha1-ub"><span class="math display">
-\alpha_1
-=1+\frac{1-s_2/s_1}{1+h_2/h_1}&lt;2
-\tag{14}</span></span></p>
+<p><span id="eq-alpha1-ub"><span class="math display">\alpha_1
+=1+\frac{1-s_2/s_1}{1+h_2/h_1}&lt;2 \tag{14}</span></span></p>
 <p>Similarly, <span class="math inline">\beta_i</span> and endpoint <span class="math inline">\beta_{n-1}</span> all satisfy the monotonicity condition.</p>
 </section>
 <section id="proof-of-monotonicity" class="level2" data-number="5">
 <h2 data-number="5" class="anchored" data-anchor-id="proof-of-monotonicity"><span class="header-section-number">5</span> Proof of Monotonicity</h2>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>To preserve monotonicity, the derivatives <span class="math inline">d_i</span> and <span class="math inline">d_{i+1}</span> must align with the direction of the slope of the interval <span class="math inline">s_i</span>. This is a necessary condition <span class="citation" data-cites="Fritsch1980">(<a href="#ref-Fritsch1980" role="doc-biblioref">Fritsch and Carlson 1980</a>)</span>:</p>
-<p><span id="eq-monotone-cond-alpha-beta"><span class="math display">
-\text{sgn}(d_i)=\text{sgn}(d_{i+1})=\text{sgn}(s_i)
+<p><span class="proof-title"><em>Proof</em>. </span>To preserve monotonicity, the derivatives <span class="math inline">d_i</span> and <span class="math inline">d_{i+1}</span> must align with the direction of the slope of the interval <span class="math inline">s_i</span>. This is a necessary condition <span class="citation" data-cites="Fritsch1980">(<a href="#ref-Fritsch1980" role="doc-biblioref">Fritsch &amp; Carlson, 1980</a>)</span>:</p>
+<p><span id="eq-monotone-cond-alpha-beta"><span class="math display">\text{sgn}(d_i)=\text{sgn}(d_{i+1})=\text{sgn}(s_i)
 \Leftrightarrow
-\alpha_i,\beta_i\ge0
-\tag{15}</span></span></p>
+\alpha_i,\beta_i\ge0 \tag{15}</span></span></p>
 <p>The derivative of <span class="math inline">f(x)</span> is a quadratic polynomial:</p>
-<p><span id="eq-cubic-poly-derivative"><span class="math display">
-f'(x)=c_1+
+<p><span id="eq-cubic-poly-derivative"><span class="math display">f'(x)=c_1+
 2c_2(x-x_i)+
-3c_3(x-x_i)^2
-\tag{16}</span></span></p>
+3c_3(x-x_i)^2 \tag{16}</span></span></p>
 <p>It has a unique extremum at:</p>
-<p><span id="eq-x-extrem"><span class="math display">
-x^*=x_i+\frac{h_i}{3}\cdot\frac{2\alpha_i+\beta_i-3}{\alpha_i+\beta_i-2}
-\tag{17}</span></span></p>
+<p><span id="eq-x-extrem"><span class="math display">x^*=x_i+\frac{h_i}{3}\cdot\frac{2\alpha_i+\beta_i-3}{\alpha_i+\beta_i-2} \tag{17}</span></span></p>
 <p>and</p>
-<p><span id="eq-y-extrem"><span class="math display">
-f'(x^*)=\phi(\alpha_i,\beta_i)s_i
-\tag{18}</span></span></p>
+<p><span id="eq-y-extrem"><span class="math display">f'(x^*)=\phi(\alpha_i,\beta_i)s_i \tag{18}</span></span></p>
 <p>There are three conditions to check: (i) <span class="math inline">x^*&lt;x_i</span>; (ii) <span class="math inline">x^*&gt;x_{i+1}</span>; (iii) <span class="math inline">x_i\le x^*\le x_{i+1}</span>.</p>
-<p>Condition (i) is equivalent to <span id="eq-monotone-cond-1"><span class="math display">
-\alpha_i,\beta_i\ge0
+<p>Condition (i) is equivalent to <span id="eq-monotone-cond-1"><span class="math display">\alpha_i,\beta_i\ge0
 \land
-\frac{2\alpha_i+\beta_i-3}{\alpha_i+\beta_i-2}&lt;0
-\tag{19}</span></span></p>
+\frac{2\alpha_i+\beta_i-3}{\alpha_i+\beta_i-2}&lt;0 \tag{19}</span></span></p>
 <p>The analysis of Condition (ii) and (iii) are similar, leading to:</p>
-<p><span id="eq-monotone-cond-2"><span class="math display">
-\alpha_i,\beta_i\ge0
+<p><span id="eq-monotone-cond-2"><span class="math display">\alpha_i,\beta_i\ge0
 \land
-\frac{\alpha_i+2\beta_i-3}{\alpha_i+\beta_i-2}&lt;0
-\tag{20}</span></span></p>
+\frac{\alpha_i+2\beta_i-3}{\alpha_i+\beta_i-2}&lt;0 \tag{20}</span></span></p>
 <p>and</p>
-<p><span id="eq-monotone-cond-2"><span class="math display">
-\alpha_i,\beta_i\ge0
+<p><span id="eq-monotone-cond-3"><span class="math display">\alpha_i,\beta_i\ge0
 \land
 \frac{2\alpha_i+\beta_i-3}{\alpha_i+\beta_i-2}\ge0
 \land
 \frac{\alpha_i+2\beta_i-3}{\alpha_i+\beta_i-2}\ge0
 \land
-\phi(\alpha_i,\beta_i)\ge0
-\tag{21}</span></span></p>
+\phi(\alpha_i,\beta_i)\ge0 \tag{21}</span></span></p>
 <p><a href="#fig-monotone-region" class="quarto-xref">Figure&nbsp;3</a> illustrates these conditions: Condition (i) — blue, Condition (ii) — green, Condition (iii) — red.</p>
 <div id="cell-fig-monotone-region" class="cell preview-image" data-execution_count="6">
 <details class="code-fold">
@@ -885,40 +852,75 @@ Figure&nbsp;3: The monotonicity region
 
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-Fritsch1984" class="csl-entry" role="listitem">
-Fritsch, F. N., and J. Butland. 1984. <span>“A Method for Constructing Local Monotone Piecewise Cubic Interpolants.”</span> <em>SIAM Journal on Scientific and Statistical Computing</em> 5 (2): 300–304. <a href="https://doi.org/10.1137/0905021">https://doi.org/10.1137/0905021</a>.
+Fritsch, F. N., &amp; Butland, J. (1984). A method for constructing local monotone piecewise cubic interpolants. <em>SIAM Journal on Scientific and Statistical Computing</em>, <em>5</em>(2), 300–304. <a href="https://doi.org/10.1137/0905021">https://doi.org/10.1137/0905021</a>
 </div>
 <div id="ref-Fritsch1980" class="csl-entry" role="listitem">
-Fritsch, F. N., and R. E. Carlson. 1980. <span>“Monotone Piecewise Cubic Interpolation.”</span> <em>SIAM Journal on Numerical Analysis</em> 17 (2): 238–46. <a href="https://doi.org/10.1137/0717021">https://doi.org/10.1137/0717021</a>.
+Fritsch, F. N., &amp; Carlson, R. E. (1980). Monotone piecewise cubic interpolation. <em>SIAM Journal on Numerical Analysis</em>, <em>17</em>(2), 238–246. <a href="https://doi.org/10.1137/0717021">https://doi.org/10.1137/0717021</a>
 </div>
 <div id="ref-Moler2004" class="csl-entry" role="listitem">
-Moler, Cleve B. 2004. <em>Numerical Computing with Matlab</em>. Society for Industrial; Applied Mathematics. <a href="https://doi.org/10.1137/1.9780898717952.ch3">https://doi.org/10.1137/1.9780898717952.ch3</a>.
+Moler, C. B. (2004). <em>Numerical computing with matlab</em>. Society for Industrial; Applied Mathematics. <a href="https://doi.org/10.1137/1.9780898717952.ch3">https://doi.org/10.1137/1.9780898717952.ch3</a>
 </div>
-</div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@misc{pchip,
+</div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@misc{pchip,
   author = {Xu, Xuefeng},
   title = {Monotone {Piecewise} {Cubic} {Interpolation}},
   date = {2025-03-13},
   url = {https://xuefeng-xu.github.io/blog/pchip.html},
   langid = {en}
 }
-</code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-pchip" class="csl-entry quarto-appendix-citeas" role="listitem">
-Xu, Xuefeng. 2025. <span>“Monotone Piecewise Cubic
-Interpolation.”</span> March 13. <a href="https://xuefeng-xu.github.io/blog/pchip.html">https://xuefeng-xu.github.io/blog/pchip.html</a>.
+</code></pre><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-pchip" class="csl-entry quarto-appendix-citeas" role="listitem">
+Xu, X. (2025, March 13). <em>Monotone Piecewise Cubic
+Interpolation</em>. <a href="https://xuefeng-xu.github.io/blog/pchip.html">https://xuefeng-xu.github.io/blog/pchip.html</a>
 </div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -993,11 +995,34 @@ Interpolation.”</span> March 13. <a href="https://xuefeng-xu.github.io/blog/pc
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/xuefeng-xu\.github\.io");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1006,13 +1031,79 @@ Interpolation.”</span> March 13. <a href="https://xuefeng-xu.github.io/blog/pc
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-            // target, if specified
-            link.setAttribute("target", "_blank");
-            if (link.getAttribute("rel") === null) {
+            // an explicit target wins over the site-wide setting
+            if (link.getAttribute("target") === null) {
+              link.setAttribute("target", "_blank");
+            }
+            if (link.getAttribute("rel") === null && opensNewContext(link)) {
               link.setAttribute("rel", "noopener");
             }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1026,6 +1117,7 @@ Interpolation.”</span> March 13. <a href="https://xuefeng-xu.github.io/blog/pc
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1070,44 +1162,54 @@ Interpolation.”</span> March 13. <a href="https://xuefeng-xu.github.io/blog/pc
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1206,6 +1308,9 @@ Interpolation.”</span> March 13. <a href="https://xuefeng-xu.github.io/blog/pc
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 <input type="hidden" id="giscus-base-theme" value="light">
 <input type="hidden" id="giscus-alt-theme" value="dark">
 <script>
@@ -1242,13 +1347,13 @@ Interpolation.”</span> March 13. <a href="https://xuefeng-xu.github.io/blog/pc
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>© 2026 <a href="..">Xuefeng Xu</a><br> License <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</div>   
     <div class="nav-footer-center">
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/xuefeng-xu/xuefeng-xu.github.io/blob/master/blog/pchip.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>© 2026 <a href="..">Xuefeng Xu</a><br> License <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>Powered by <a href="https://quarto.org">Quarto</a><br> Hosted on <a href="https://pages.github.com">GitHub</a></p>
 </div>
   </div>
 </footer>

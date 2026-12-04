@@ -16,10 +16,6 @@ a:hover {
   text-decoration: underline;
 }
 
-body {
-  text-align: justify
-}
-
 .center {
   text-align: center;
 }
@@ -75,3 +71,6 @@ figcaption {
   white-space: nowrap;
 }
 
+details summary {
+  color: var(--bs-body-color);
+}

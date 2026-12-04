@@ -2,11 +2,11 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.12.3">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-09-22">
+<meta name="dcterms.date" content="2026-12-04">
 <meta name="description" content="Private nearest neighbor search over vector databases using a tree-indexed structure.">
 
 <title>SPRINT: Scalable Private Retrieval  with Indexed Neighbor Trees – Xuefeng Xu</title>
@@ -28,7 +28,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+@media print {
+  html {
+    color-scheme: light only;
+  }
+  html, body, pre, code {
+    background-color: transparent;
+  }
+  body, a, a:visited, blockquote {
+    color: black;
+  }
+  pre, code {
+    padding: 0;
+  }
+  p, h2, h3 {
+    orphans: 3;
+    widows: 3;
+  }
+  h2, h3, h4 {
+    page-break-after: avoid;
+  }
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -41,20 +61,21 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../img/goose.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-7749293871c339a7c6910f03739b02b3.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/quarto-axe/axe.min.js"></script>
 <script src="../../site_libs/quarto-axe/axe-check.js" type="module"></script>
 <script id="quarto-axe-checker-options" type="text/plain">dHJ1ZQ==</script>
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-306a71d23513db73bc208cb2cc005136.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-7a7a7e64bc2a23f141cc9cfc011b9533.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-306a71d23513db73bc208cb2cc005136.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7ec610fc07a0595a4f4e663b35fb16e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-f4a507c02aac1e8bd80acbe81a5fe431.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-7ec610fc07a0595a4f4e663b35fb16e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -141,13 +162,17 @@ window.Quarto = {
 <link rel="stylesheet" href="../../research/project.css">
 <meta property="og:title" content="SPRINT: Scalable Private Retrieval with Indexed Neighbor Trees – Xuefeng Xu">
 <meta property="og:description" content="Private nearest neighbor search over vector databases using a tree-indexed structure.">
+<meta property="og:image" content="https://xuefeng-xu.github.io/research/sprint/img/tree-search.png">
 <meta property="og:site_name" content="Xuefeng Xu">
+<meta property="og:image:height" content="280">
+<meta property="og:image:width" content="320">
 <meta name="twitter:title" content="SPRINT: Scalable Private Retrieval with Indexed Neighbor Trees – Xuefeng Xu">
 <meta name="twitter:description" content="Private nearest neighbor search over vector databases using a tree-indexed structure.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://xuefeng-xu.github.io/research/sprint/img/tree-search.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -170,6 +195,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -199,13 +225,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -300,6 +332,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -309,6 +342,7 @@ window.Quarto = {
         return;
       const alternate = e.matches
       toggleColorMode(alternate);
+      refreshSafariScrollbar();
       localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
       toggleGiscusIfUsed(alternate, darkModeDefault);
     });
@@ -322,15 +356,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Xuefeng Xu</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -370,8 +403,9 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -381,13 +415,15 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
 
 
 
 <div class="quarto-about-jolla">
+  <img src="./img/tree-search.png" class="about-image
+  round " style="height: 15em; width: 15em;">
  <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">SPRINT: Scalable Private Retrieval<br> with Indexed Neighbor Trees</h1>
@@ -401,46 +437,357 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">September 22, 2026</p>
+      <p class="date">December 4, 2026</p>
     </div>
   </div>
   </div>
 </header><div id="heading">
 <div class="center">
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722078756566656e6778203e7d7d1-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722067726168616d63203e7d7d2-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722068616b616e66203e7d7d1" class="level5">
-<h5 data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722078756566656e6778203e7d7d1-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722067726168616d63203e7d7d2-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722068616b616e66203e7d7d1"><a href="../..">Xuefeng Xu</a><span class="math inline">^1</span>, <a href="https://www.cs.ox.ac.uk/people/graham.cormode/newindex.html">Graham Cormode</a><span class="math inline">^2</span>, <a href="https://warwick.ac.uk/fac/sci/dcs/people/hakan_ferhatosmanoglu/">Hakan Ferhatosmanoglu</a><span class="math inline">^1</span></h5>
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722070706c2e78756566656e6778203e7d7d1-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722070706c2e67726168616d63203e7d7d2-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722070706c2e68616b616e66203e7d7d1" class="level5">
+<h5 data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722070706c2e78756566656e6778203e7d7d1-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722070706c2e67726168616d63203e7d7d2-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722070706c2e68616b616e66203e7d7d1"><a href="../..">Xuefeng Xu</a><sup>1</sup>, <a href="https://www.cs.ox.ac.uk/people/graham.cormode/newindex.html">Graham Cormode</a><sup>2</sup>, <a href="https://warwick.ac.uk/fac/sci/dcs/people/hakan_ferhatosmanoglu/">Hakan Ferhatosmanoglu</a><sup>1</sup></h5>
 </section>
-<section id="university-of-warwick-2university-of-oxford" class="level5">
-<h5 data-anchor-id="university-of-warwick-2university-of-oxford"><span class="math inline">^1</span>University of Warwick, <span class="math inline">^2</span>University of Oxford</h5>
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2076617220696e73742e7761727769636b203e7d7d-2b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2076617220696e73742e6f78666f7264203e7d7d" class="level5">
+<h5 data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2076617220696e73742e7761727769636b203e7d7d-2b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2076617220696e73742e6f78666f7264203e7d7d"><sup>1</sup>University of Warwick, <sup>2</sup>University of Oxford</h5>
 </section>
-<section id="draft-available-on-request" class="level5">
-<h5 data-anchor-id="draft-available-on-request">Draft available on request</h5>
+<section id="preprint-2026" class="level5">
+<h5 data-anchor-id="preprint-2026">Preprint 2026</h5>
 </section>
 </div>
-</div>  
+</div> 
+  <hr class="about-sep">
+   <div class="about-links">
+  <a href="https://arxiv.org/abs/2612.04567" class="about-link" rel="" target="">
+    <i class="bi bi-file-earmark-pdf-fill"></i>
+     <span class="about-link-text">Paper</span>
+  </a>
+  <a href="https://github.com/xuefeng-xu/sprint" class="about-link" rel="" target="">
+    <i class="bi bi-github"></i>
+     <span class="about-link-text">Code</span>
+  </a>
+</div>
 </div>
 
 <section id="tldr-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206d657461206465736372697074696f6e203e7d7d" class="level5">
 <h5 data-anchor-id="tldr-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206d657461206465736372697074696f6e203e7d7d"><strong>TL;DR</strong>: Private nearest neighbor search over vector databases using a tree-indexed structure.</h5>
+</section>
+<section id="introduction" class="level2">
+<h2 data-anchor-id="introduction">Introduction</h2>
+<p><a href="https://en.wikipedia.org/wiki/Vector_database">Vector databases</a> are designed to store and query high-dimensional embeddings representing images, text, audio, and other modalities. They are widely used in modern retrieval systems such as recommendation engines and <a href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation">retrieval-augmented generation (RAG)</a>.</p>
+<p>However, querying a vector database may expose sensitive user information, since embeddings often encode personal preferences or private documents. We introduce <strong>SPRINT</strong>, a scalable and private nearest neighbor search method that enables efficient and accurate retrieval while preserving query privacy.</p>
+</section>
+<section id="problem-definition" class="level2">
+<h2 data-anchor-id="problem-definition">Problem Definition</h2>
+<p><a href="#fig-pir" class="quarto-xref">Figure&nbsp;1</a> illustrates our setting: the server holds a public vector database, and the client wants the top-<span class="math inline">k</span> neighbors of query <span class="math inline">q</span> without revealing the query or results. We use the cryptographic primitive called <a href="https://en.wikipedia.org/wiki/Private_information_retrieval">Private Information Retrieval (PIR)</a>.</p>
+<div id="fig-pir" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/pir.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Private Information Retrieval (PIR).
+</figcaption>
+</figure>
+</div>
+<p>PIR is more computationally expensive than ordinary retrieval, so private search requires careful design of the index structure and search strategy to balance accuracy and efficiency without compromising privacy.</p>
+</section>
+<section id="private-search-protocol" class="level2">
+<h2 data-anchor-id="private-search-protocol">Private Search Protocol</h2>
+<p><a href="#fig-tree-search" class="quarto-xref">Figure&nbsp;2 (a)</a> illustrates the search protocol, which involves two parties: the server and the client. The server holds a hierarchical tree index, and the client uses a greedy beam search strategy.</p>
+<section id="server-side" class="level3">
+<h3 data-anchor-id="server-side">Server-Side</h3>
+<ul>
+<li>Construct a hierarchical tree index over the dataset.</li>
+<li>Send the top-level nodes (or more) to the client for caching.</li>
+<li>Answer PIR queries from the client at each search level.</li>
+</ul>
+</section>
+<section id="client-side" class="level3">
+<h3 data-anchor-id="client-side">Client-Side</h3>
+<ul>
+<li>Select promising entry points using cached nodes.</li>
+<li>Retrieve all children of selected nodes via PIR.</li>
+<li>Iteratively repeat until reaching the leaf level.</li>
+<li>Return the top-<span class="math inline">k</span> nearest candidates to the query.</li>
+</ul>
+<div id="fig-tree" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-tree" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-tree-search" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-tree-search-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/tree-search.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" data-ref-parent="fig-tree">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-tree-search-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Search Process
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-tree" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-tree-cost" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-tree-cost-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/tree-cost.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" data-ref-parent="fig-tree">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-tree-cost-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) PIR Cost
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Balanced hierarchical tree index used in SPRINT.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="server-side-computation-cost" class="level2">
+<h2 data-anchor-id="server-side-computation-cost">Server-Side Computation Cost</h2>
+<p><a href="#fig-tree-cost" class="quarto-xref">Figure&nbsp;2 (b)</a> summarizes the PIR cost, which is the sum of the costs at each level. The dominant factor is the level size <span class="math inline">n_l</span>, or the number of vectors stored at that level. We focus on server-side computation cost, which determines the server’s latency and throughput.</p>
+<section id="basic-pir-cost" class="level3">
+<h3 data-anchor-id="basic-pir-cost">Basic PIR Cost</h3>
+<p>Let <span class="math inline">N</span> be the dataset size. <a href="#tbl-pir-cost" class="quarto-xref">Table&nbsp;1</a> shows the asymptotic costs of a single PIR retrieval.</p>
+<div id="tbl-pir-cost" class="striped hover quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pir-cost-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: PIR server-side computation cost for a single retrieval.
+</figcaption>
+<div aria-describedby="tbl-pir-cost-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table id="tbl-pir-cost" class="table-striped table-hover caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">PIR setting</th>
+<th style="text-align: center;">Server-side cost</th>
+<th style="text-align: center;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">No preprocessing</td>
+<td style="text-align: center;"><span class="math inline">\Theta(N)</span></td>
+<td style="text-align: center;">Requires a linear scan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Client-side preprocessing</td>
+<td style="text-align: center;"><span class="math inline">\tilde{O}(\sqrt{N})</span></td>
+<td style="text-align: center;">Sublinear cost.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sprint-cost" class="level3">
+<h3 data-anchor-id="sprint-cost">SPRINT Cost</h3>
+<p>Let <span class="math inline">n_l</span> be the number of vectors stored at level <span class="math inline">l</span> and <span class="math inline">b</span> be the branching factor. At each level, the client selects <span class="math inline">w</span> nodes and retrieves all their children (i.e., <span class="math inline">bw</span> vectors) via PIR. <a href="#tbl-sprint-cost" class="quarto-xref">Table&nbsp;2</a> shows the asymptotic costs of SPRINT with different PIR settings.</p>
+<div id="tbl-sprint-cost" class="striped hover quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sprint-cost-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: SPRINT server-side computation cost analysis.
+</figcaption>
+<div aria-describedby="tbl-sprint-cost-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table id="tbl-sprint-cost" class="table-striped table-hover caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">PIR setting</th>
+<th style="text-align: center;">Per-level cost</th>
+<th style="text-align: center;">Total cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">No preprocessing</td>
+<td style="text-align: center;"><span class="math inline">\Theta(bwn_l)</span></td>
+<td style="text-align: center;"><span class="math inline">\Theta(bwN)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Client-side preprocessing</td>
+<td style="text-align: center;"><span class="math inline">\tilde{O}(bw\sqrt{n_l})</span></td>
+<td style="text-align: center;"><span class="math inline">\tilde{O}(bw\sqrt{N})</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">With batched PIR</td>
+<td style="text-align: center;"><span class="math inline">\tilde{O}(\sqrt{bwn_l})</span></td>
+<td style="text-align: center;"><span class="math inline">\tilde{O}(\sqrt{bwN})</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>These bounds are independent of the number of rounds <span class="math inline">h</span>, since the levels together contain <span class="math inline">O(N)</span> nodes.</p>
+</section>
+</section>
+<section id="search-demonstration" class="level2">
+<h2 data-anchor-id="search-demonstration">Search Demonstration</h2>
+<p><a href="#fig-balance" class="quarto-xref">Figure&nbsp;3</a> shows an example with <span class="math inline">n_0=3</span> top-level nodes, branching factor <span class="math inline">b=2</span>, and beam width <span class="math inline">w=2</span>.</p>
+<ul>
+<li>Level 0: Start with cached nodes <span class="math inline">\{0, 1, 2\} \rightarrow</span> select node <span class="math inline">\{0, 2\}</span>.</li>
+<li>Level 1: Retrieve nodes <span class="math inline">\{0, 1, 4, 5\} \rightarrow</span> select nodes <span class="math inline">\{1, 4\}</span>.</li>
+<li>Level 2: Retrieve nodes <span class="math inline">\{2, 3, 8, 9\} \rightarrow</span> return the top-<span class="math inline">k</span> candidates.</li>
+</ul>
+<div id="fig-balance" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-balance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/search-balance.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-balance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Greedy beam search with width <span class="math inline">w=2</span>.
+</figcaption>
+</figure>
+</div>
+<p>Because every selected node’s children are retrieved together, SPRINT can pack them into a single longer vector. As <a href="#fig-pack" class="quarto-xref">Figure&nbsp;4</a> shows, this reduces <span class="math inline">b</span> separate PIR retrievals to one packed retrieval per selected parent.</p>
+<div id="fig-pack" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pack-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/pack.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pack-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Sibling-vector packing for efficient PIR retrieval.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="tree-construction" class="level2">
+<h2 data-anchor-id="tree-construction">Tree Construction</h2>
+<p>An imbalanced tree can leak information about the search path. <a href="#fig-imbalance" class="quarto-xref">Figure&nbsp;5</a> shows a case in which the number of children varies between nodes. If one query selects a node with two children and another selects a node with one child, the server can infer which path was taken from the number of retrieved records.</p>
+<div id="fig-imbalance" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-imbalance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/search-imbalance.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-imbalance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Volume-difference leakage caused by uneven branching.
+</figcaption>
+</figure>
+</div>
+<p>To prevent this leakage, we enforce a balanced hierarchical tree structure in which all nodes at each level have the same branching factor. To build such a tree from the top down, we use constrained <span class="math inline">k</span>-means clustering to recursively partition the dataset, then add replicated vectors to ensure equal cluster sizes.</p>
+</section>
+<section id="empirical-evaluation" class="level2">
+<h2 data-anchor-id="empirical-evaluation">Empirical Evaluation</h2>
+<p>We measure retrieval accuracy with 10-Recall@10 and efficiency by average server computation time per query on the CIFAR60K dataset. We vary the beam width <span class="math inline">w</span> and plot the resulting measurements.</p>
+<div id="fig-expt" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-expt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-expt" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-expt-pack" class="quarto-float quarto-figure quarto-figure-center" data-align="center">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-expt-pack-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/expt-pack.svg" class="img-fluid figure-img" data-align="center" data-ref-parent="fig-expt">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-expt-pack-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Effect of Packing
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-expt" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-expt-batch" class="quarto-float quarto-figure quarto-figure-center" data-align="center">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-expt-batch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/expt-batch.svg" class="img-fluid figure-img" data-align="center" data-ref-parent="fig-expt">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-expt-batch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Effect of Batching
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-expt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Accuracy–efficiency trade-off comparisons.
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-expt-pack" class="quarto-xref">Figure&nbsp;6 (a)</a> shows the effect of packing sibling vectors and compares SPRINT with the prior work <a href="https://eprint.iacr.org/2024/1600">PACMANN</a>. <a href="#fig-expt-batch" class="quarto-xref">Figure&nbsp;6 (b)</a> shows the effect of batching multiple PIR queries, which share retrieved vectors and amortize the cost. The main takeaways are:</p>
+<ul>
+<li>SPRINT achieves a better accuracy–efficiency trade-off.</li>
+<li>Packing siblings into a single vector reduces server computation.</li>
+<li>Batching queries together reduces amortized cost per query.</li>
+</ul>
+</section>
+<section id="other-benefits-of-tree-structure" class="level2">
+<h2 data-anchor-id="other-benefits-of-tree-structure">Other Benefits of Tree Structure</h2>
+<p>Compared to graph-based indexing, the tree structure provides:</p>
+<ul>
+<li><strong>Lower memory:</strong> Unlike graph indices, balanced trees do not store links between nodes.</li>
+<li><strong>Flexible caching:</strong> Caching additional upper levels reduces interaction and improves accuracy.</li>
+<li><strong>Tunable rounds:</strong> Increasing top-level nodes <span class="math inline">n_0</span> or the branching factor <span class="math inline">b</span> reduces the height <span class="math inline">h</span>.</li>
+<li><strong>PIR-friendly:</strong> Each level can be processed independently instead of processing the full dataset.</li>
+</ul>
 
 
 
 </section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@misc{Xu2026sprint,
+  author = {Xu, Xuefeng and Cormode, Graham and Ferhatosmanoglu, Hakan},
+  title = {SPRINT: {Scalable} {Private} {Retrieval} with {Indexed}
+    {Neighbor} {Trees}},
+  date = {2026},
+  url = {https://xuefeng-xu.github.io/research/sprint/},
+  langid = {en}
+}
+</code></pre><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-Xu2026sprint" class="csl-entry quarto-appendix-citeas" role="listitem">
+Xu, X., Cormode, G., &amp; Ferhatosmanoglu, H. (2026). <em>SPRINT:
+Scalable Private Retrieval with Indexed Neighbor Trees</em>. <a href="https://xuefeng-xu.github.io/research/sprint/">https://xuefeng-xu.github.io/research/sprint/</a>
+</div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const isCodeAnnotation = (el) => {
@@ -508,11 +855,34 @@ window.Quarto = {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/xuefeng-xu\.github\.io");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -521,13 +891,79 @@ window.Quarto = {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-            // target, if specified
-            link.setAttribute("target", "_blank");
-            if (link.getAttribute("rel") === null) {
+            // an explicit target wins over the site-wide setting
+            if (link.getAttribute("target") === null) {
+              link.setAttribute("target", "_blank");
+            }
+            if (link.getAttribute("rel") === null && opensNewContext(link)) {
               link.setAttribute("rel", "noopener");
             }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -541,6 +977,7 @@ window.Quarto = {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -585,44 +1022,54 @@ window.Quarto = {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -721,17 +1168,20 @@ window.Quarto = {
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>© 2026 <a href="../..">Xuefeng Xu</a><br> License <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</div>   
     <div class="nav-footer-center">
       &nbsp;
     <div class="toc-actions"><ul><li><a href="https://github.com/xuefeng-xu/xuefeng-xu.github.io/blob/master/research/sprint/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>© 2026 <a href="../..">Xuefeng Xu</a><br> License <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>Powered by <a href="https://quarto.org">Quarto</a><br> Hosted on <a href="https://pages.github.com">GitHub</a></p>
 </div>
   </div>
 </footer>

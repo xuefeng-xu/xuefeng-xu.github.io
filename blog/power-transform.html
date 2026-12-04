@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.12.3">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -68,6 +68,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -83,6 +84,26 @@ div.csl-right-inline {
 }
 div.csl-indent {
   margin-left: 2em;
+}@media print {
+  html {
+    color-scheme: light only;
+  }
+  html, body, pre, code {
+    background-color: transparent;
+  }
+  body, a, a:visited, blockquote {
+    color: black;
+  }
+  pre, code {
+    padding: 0;
+  }
+  p, h2, h3 {
+    orphans: 3;
+    widows: 3;
+  }
+  h2, h3, h4 {
+    page-break-after: avoid;
+  }
 }</style>
 
 
@@ -96,21 +117,22 @@ div.csl-indent {
 <link href="../img/goose.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-7749293871c339a7c6910f03739b02b3.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/quarto-axe/axe.min.js"></script>
 <script src="../site_libs/quarto-axe/axe-check.js" type="module"></script>
 <script id="quarto-axe-checker-options" type="text/plain">dHJ1ZQ==</script>
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-306a71d23513db73bc208cb2cc005136.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-7a7a7e64bc2a23f141cc9cfc011b9533.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-306a71d23513db73bc208cb2cc005136.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7ec610fc07a0595a4f4e663b35fb16e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f4a507c02aac1e8bd80acbe81a5fe431.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7ec610fc07a0595a4f4e663b35fb16e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -203,8 +225,6 @@ window.Quarto = {
 <meta name="twitter:title" content="Numerically Stable Power Transform – Xuefeng Xu">
 <meta name="twitter:description" content="Parametric methods that normalize data but require careful handling to avoid numerical instability.">
 <meta name="twitter:image" content="https://xuefeng-xu.github.io/blog/power-transform_files/figure-html/fig-yeo-johnson-output-1.png">
-<meta name="twitter:image-height" content="573">
-<meta name="twitter:image-width" content="591">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="citation_title" content="Numerically Stable Power Transform">
 <meta name="citation_author" content="Xuefeng Xu">
@@ -214,32 +234,17 @@ window.Quarto = {
 <meta name="citation_online_date" content="2025-04-14">
 <meta name="citation_fulltext_html_url" content="https://xuefeng-xu.github.io/blog/power-transform.html">
 <meta name="citation_language" content="en">
-<meta name="citation_reference" content="citation_title=A method for constructing local monotone piecewise cubic interpolants;,citation_author=F. N. Fritsch;,citation_author=J. Butland;,citation_publication_date=1984;,citation_cover_date=1984;,citation_year=1984;,citation_issue=2;,citation_doi=10.1137/0905021;,citation_volume=5;,citation_journal_title=SIAM Journal on Scientific and Statistical Computing;">
-<meta name="citation_reference" content="citation_title=Monotone piecewise cubic interpolation;,citation_author=F. N. Fritsch;,citation_author=R. E. Carlson;,citation_publication_date=1980;,citation_cover_date=1980;,citation_year=1980;,citation_issue=2;,citation_doi=10.1137/0717021;,citation_volume=17;,citation_journal_title=SIAM Journal on Numerical Analysis;">
-<meta name="citation_reference" content="citation_title=Numerical computing with matlab;,citation_author=Cleve B. Moler;,citation_publication_date=2004;,citation_cover_date=2004;,citation_year=2004;,citation_doi=10.1137/1.9780898717952.ch3;">
-<meta name="citation_reference" content="citation_title=An analysis of transformations;,citation_author=G. E. P. Box;,citation_author=D. R. Cox;,citation_publication_date=1964-12;,citation_cover_date=1964-12;,citation_year=1964;,citation_issue=2;,citation_doi=10.1111/j.2517-6161.1964.tb00553.x;,citation_volume=26;,citation_journal_title=Journal of the Royal Statistical Society: Series B (Methodological);">
-<meta name="citation_reference" content="citation_title=Concavity of box-cox log-likelihood function;,citation_author=Elies Kouider;,citation_author=Hanfeng Chen;,citation_publication_date=1995;,citation_cover_date=1995;,citation_year=1995;,citation_issue=2;,citation_doi=10.1016/0167-7152(94)00219-X;,citation_volume=25;,citation_journal_title=Statistics &amp;amp;amp; Probability Letters;">
-<meta name="citation_reference" content="citation_title=A new family of power transformations to reduce skewness or approximate normality;,citation_author=In-Kwon Yeo;,citation_publication_date=1997;,citation_cover_date=1997;,citation_year=1997;,citation_fulltext_html_url=https://www.proquest.com/openview/b7835693052aecd65e635d39a6bd099a/;,citation_dissertation_institution=The University of Wisconsin-Madison;">
-<meta name="citation_reference" content="citation_title=A new family of power transformations to improve normality or symmetry;,citation_author=In‐Kwon Yeo;,citation_author=Richard A. Johnson;,citation_publication_date=2000-12;,citation_cover_date=2000-12;,citation_year=2000;,citation_issue=4;,citation_doi=10.1093/biomet/87.4.954;,citation_volume=87;,citation_journal_title=Biometrika;">
-<meta name="citation_reference" content="citation_title=Modern applied statistics with s;,citation_author=W. N. Venables;,citation_author=B. D. Ripley;,citation_publication_date=2002;,citation_cover_date=2002;,citation_year=2002;,citation_fulltext_html_url=https://www.stats.ox.ac.uk/pub/MASS4/;,citation_doi=10.32614/CRAN.package.MASS;">
-<meta name="citation_reference" content="citation_title=Algorithms for minimization without derivatives;,citation_author=Richard P. Brent;,citation_publication_date=2013;,citation_cover_date=2013;,citation_year=2013;,citation_isbn=9780486143682;,citation_series_title=Dover books on mathematics;">
-<meta name="citation_reference" content="citation_title=SecureFedYJ: A safe feature gaussianization protocol for federated learning;,citation_author=Tanguy Marchand;,citation_author=Boris Muzellec;,citation_author=Constance Béguier;,citation_author=Jean Ogier du Terrail;,citation_author=Mathieu Andreux;,citation_publication_date=2022;,citation_cover_date=2022;,citation_year=2022;,citation_doi=10.48550/arXiv.2210.01639;,citation_volume=35;,citation_conference_title=Advances in neural information processing systems;,citation_conference=Curran Associates, Inc.;">
-<meta name="citation_reference" content="citation_title=BUG: Fix overflow in stats.yeojohnson;,citation_author=Matt Haberland;,citation_publication_date=2023-07;,citation_cover_date=2023-07;,citation_year=2023;,citation_fulltext_html_url=https://github.com/scipy/scipy/pull/18852#issuecomment-1657858886;">
-<meta name="citation_reference" content="citation_title=Robust classification for imprecise environments;,citation_author=Foster J. Provost;,citation_author=Tom Fawcett;,citation_publication_date=2001;,citation_cover_date=2001;,citation_year=2001;,citation_issue=3;,citation_doi=10.1023/A:1007601015854;,citation_volume=42;,citation_journal_title=Machine Learning;">
-<meta name="citation_reference" content="citation_title=The relationship between precision-recall and ROC curves;,citation_author=Jesse Davis;,citation_author=Mark Goadrich;,citation_publication_date=2006;,citation_cover_date=2006;,citation_year=2006;,citation_doi=10.1145/1143844.1143874;,citation_conference_title=Proceedings of the 23rd international conference on machine learning;,citation_conference=Association for Computing Machinery;,citation_series_title=ICML ’06;">
-<meta name="citation_reference" content="citation_title=An introduction to ROC analysis;,citation_author=Tom Fawcett;,citation_publication_date=2006;,citation_cover_date=2006;,citation_year=2006;,citation_issue=8;,citation_doi=10.1016/j.patrec.2005.10.010;,citation_volume=27;,citation_journal_title=Pattern Recognition Letters;">
-<meta name="citation_reference" content="citation_title=Precision-recall-gain curves: PR analysis done right;,citation_author=Peter Flach;,citation_author=Meelis Kull;,citation_publication_date=2015;,citation_cover_date=2015;,citation_year=2015;,citation_fulltext_html_url=http://papers.nips.cc/paper/by-source-2015-535;,citation_volume=28;,citation_conference_title=Advances in neural information processing systems;,citation_conference=Curran Associates, Inc.;">
-<meta name="citation_reference" content="citation_title=The effect of class imbalance on precision-recall curves;,citation_author=Christopher K. I. Williams;,citation_publication_date=2021-04;,citation_cover_date=2021-04;,citation_year=2021;,citation_issue=4;,citation_doi=10.1162/neco_a_01362;,citation_volume=33;,citation_journal_title=Neural Computation;">
-<meta name="citation_reference" content="citation_title=Note on a method for calculating corrected sums of squares and products;,citation_author=B. P. Welford;,citation_publication_date=1962;,citation_cover_date=1962;,citation_year=1962;,citation_issue=3;,citation_doi=10.1080/00401706.1962.10490022;,citation_volume=4;,citation_journal_title=Technometrics;,citation_publisher=ASA Website;">
-<meta name="citation_reference" content="citation_title=Comparison of several algorithms for computing sample means and variances;,citation_author=Robert F. Ling;,citation_publication_date=1974;,citation_cover_date=1974;,citation_year=1974;,citation_issue=348;,citation_doi=10.1080/01621459.1974.10480219;,citation_volume=69;,citation_journal_title=Journal of the American Statistical Association;,citation_publisher=ASA Website;">
-<meta name="citation_reference" content="citation_title=Updating formulae and a pairwise algorithm for computing sample variances;,citation_author=T. F. Chan;,citation_author=G. H. Golub;,citation_author=R. J. LeVeque;,citation_publication_date=1982;,citation_cover_date=1982;,citation_year=1982;,citation_doi=10.1007/978-3-642-51461-6_3;,citation_conference_title=COMPSTAT 1982 5th symposium held at toulouse 1982;,citation_conference=Physica-Verlag HD;">
-<meta name="citation_reference" content="citation_title=Algorithms for computing the sample variance: Analysis and recommendations;,citation_author=Tony F. Chan;,citation_author=Gene H. Golub;,citation_author=Randall J. Leveque;,citation_publication_date=1983;,citation_cover_date=1983;,citation_year=1983;,citation_issue=3;,citation_doi=10.1080/00031305.1983.10483115;,citation_volume=37;,citation_journal_title=The American Statistician;,citation_publisher=ASA Website;">
-<meta name="citation_reference" content="citation_title=Speeding up the xbox recommender system using a euclidean transformation for inner-product spaces;,citation_author=Yoram Bachrach;,citation_author=Yehuda Finkelstein;,citation_author=Ran Gilad-Bachrach;,citation_author=Liran Katzir;,citation_author=Noam Koenigstein;,citation_author=Nir Nice;,citation_author=Ulrich Paquet;,citation_publication_date=2014;,citation_cover_date=2014;,citation_year=2014;,citation_doi=10.1145/2645710.2645741;,citation_conference_title=Proceedings of the 8th ACM conference on recommender systems;,citation_conference=Association for Computing Machinery;,citation_series_title=RecSys ’14;">
-<meta name="citation_reference" content="citation_title=The faiss library;,citation_author=Matthijs Douze;,citation_author=Alexandr Guzhva;,citation_author=Chengqi Deng;,citation_author=Jeff Johnson;,citation_author=Gergely Szilvasy;,citation_author=Pierre-Emmanuel Mazaré;,citation_author=Maria Lomeli;,citation_author=Lucas Hosseini;,citation_author=Hervé Jégou;,citation_publication_date=2025;,citation_cover_date=2025;,citation_year=2025;,citation_fulltext_html_url=https://arxiv.org/abs/2401.08281;">
-<meta name="citation_reference" content="citation_title=Non-metric similarity graphs for maximum inner product search;,citation_author=Stanislav Morozov;,citation_author=Artem Babenko;,citation_publication_date=2018;,citation_cover_date=2018;,citation_year=2018;,citation_fulltext_html_url=http://papers.nips.cc/paper/by-source-2018-2294;,citation_conference_title=Proceedings of the 32nd international conference on neural information processing systems;,citation_conference=Curran Associates Inc.;,citation_series_title=NIPS’18;">
+<meta name="citation_reference" content="citation_title=An analysis of transformations; citation_author=G. E. P. Box; citation_author=D. R. Cox; citation_publication_date=1964-12; citation_cover_date=1964-12; citation_year=1964; citation_issue=2; citation_doi=10.1111/j.2517-6161.1964.tb00553.x; citation_volume=26; citation_firstpage=211; citation_lastpage=243; citation_journal_title=Journal of the Royal Statistical Society: Series B (Methodological);">
+<meta name="citation_reference" content="citation_title=Concavity of box-cox log-likelihood function; citation_author=Elies Kouider; citation_author=Hanfeng Chen; citation_publication_date=1995; citation_cover_date=1995; citation_year=1995; citation_issue=2; citation_doi=10.1016/0167-7152(94)00219-X; citation_volume=25; citation_firstpage=171; citation_lastpage=175; citation_journal_title=Statistics &amp; Probability Letters;">
+<meta name="citation_reference" content="citation_title=A new family of power transformations to reduce skewness or approximate normality; citation_author=In-Kwon Yeo; citation_publication_date=1997; citation_cover_date=1997; citation_year=1997; citation_fulltext_html_url=https://www.proquest.com/openview/b7835693052aecd65e635d39a6bd099a/; citation_dissertation_institution=The University of Wisconsin-Madison;">
+<meta name="citation_reference" content="citation_title=A new family of power transformations to improve normality or symmetry; citation_author=In‐Kwon Yeo; citation_author=Richard A. Johnson; citation_publication_date=2000-12; citation_cover_date=2000-12; citation_year=2000; citation_issue=4; citation_doi=10.1093/biomet/87.4.954; citation_volume=87; citation_firstpage=954; citation_lastpage=959; citation_journal_title=Biometrika;">
+<meta name="citation_reference" content="citation_title=Modern applied statistics with s; citation_author=W. N. Venables; citation_author=B. D. Ripley; citation_publication_date=2002; citation_cover_date=2002; citation_year=2002; citation_fulltext_html_url=https://www.stats.ox.ac.uk/pub/MASS4/; citation_doi=10.32614/CRAN.package.MASS;">
+<meta name="citation_reference" content="citation_title=Algorithms for minimization without derivatives; citation_author=Richard P. Brent; citation_publication_date=2013; citation_cover_date=2013; citation_year=2013; citation_isbn=9780486143682; citation_series_title=Dover books on mathematics;">
+<meta name="citation_reference" content="citation_title=SecureFedYJ: A safe feature gaussianization protocol for federated learning; citation_author=Tanguy Marchand; citation_author=Boris Muzellec; citation_author=Constance Béguier; citation_author=Jean Ogier du Terrail; citation_author=Mathieu Andreux; citation_publication_date=2022; citation_cover_date=2022; citation_year=2022; citation_doi=10.48550/arXiv.2210.01639; citation_volume=35; citation_firstpage=36585; citation_lastpage=36598; citation_conference_title=Advances in neural information processing systems; citation_conference=Curran Associates, Inc.;">
+<meta name="citation_reference" content="citation_title=BUG: Fix overflow in stats.yeojohnson; citation_author=Matt Haberland; citation_publication_date=2023-07; citation_cover_date=2023-07; citation_year=2023; citation_fulltext_html_url=https://github.com/scipy/scipy/pull/18852#issuecomment-1657858886;">
 </head>
 
-<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -262,6 +267,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -291,13 +297,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -392,6 +404,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -401,6 +414,7 @@ window.Quarto = {
         return;
       const alternate = e.matches
       toggleColorMode(alternate);
+      refreshSafariScrollbar();
       localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
       toggleGiscusIfUsed(alternate, darkModeDefault);
     });
@@ -414,15 +428,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Xuefeng Xu</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -462,8 +475,9 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -508,8 +522,8 @@ window.Quarto = {
   
   </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
@@ -539,36 +553,32 @@ window.Quarto = {
 </div></div>
     </div>
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content">
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 
 
 
 
 
-<p>Power transforms are parametric methods that convert data into a Gaussian-like distribution. Two widely used transformations in this category are the Box-Cox <span class="citation" data-cites="Box1964">(<a href="#ref-Box1964" role="doc-biblioref">Box and Cox 1964</a>)</span> and Yeo-Johnson <span class="citation" data-cites="Yeo2000">(<a href="#ref-Yeo2000" role="doc-biblioref">Yeo and Johnson 2000</a>)</span> methods, both of which rely on a single parameter <span class="math inline">\lambda</span>.</p>
+<p>Power transforms are parametric methods that convert data into a Gaussian-like distribution. Two widely used transformations in this category are the Box-Cox <span class="citation" data-cites="Box1964">(<a href="#ref-Box1964" role="doc-biblioref">Box &amp; Cox, 1964</a>)</span> and Yeo-Johnson <span class="citation" data-cites="Yeo2000">(<a href="#ref-Yeo2000" role="doc-biblioref">I. Yeo &amp; Johnson, 2000</a>)</span> methods, both of which rely on a single parameter <span class="math inline">\lambda</span>.</p>
 <section id="two-transformations" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="two-transformations"><span class="header-section-number">1</span> Two Transformations</h2>
 <p>The Box-Cox transformation requires strictly positive data (<span class="math inline">x &gt; 0</span>) and is defined as:</p>
-<p><span id="eq-box-cox"><span class="math display">
-\psi_{\text{BC}}(\lambda, x) =
+<p><span id="eq-box-cox"><span class="math display">\psi_{\text{BC}}(\lambda, x) =
 \begin{cases}
 \frac{x^\lambda-1}{\lambda} &amp; \text{if } \lambda\neq0,\\
 \ln x &amp; \text{if } \lambda=0.
-\end{cases}
-\tag{1}</span></span></p>
+\end{cases} \tag{1}</span></span></p>
 <p>The Yeo-Johnson transformation generalizes Box-Cox to handle non-positive values and is defined as:</p>
-<p><span id="eq-yeo-johnson"><span class="math display">
-\psi_{\text{YJ}}(\lambda, x) =
+<p><span id="eq-yeo-johnson"><span class="math display">\psi_{\text{YJ}}(\lambda, x) =
 \begin{cases}
 \frac{(x+1)^\lambda-1}{\lambda} &amp; \text{if } \lambda\neq0,x\ge0,\\
 \ln(x+1) &amp; \text{if } \lambda=0,x\ge0,\\
 -\frac{(-x+1)^{2-\lambda}-1}{2-\lambda} &amp; \text{if } \lambda\neq2,x&lt;0,\\
 -\ln(-x+1) &amp; \text{if } \lambda=2,x&lt;0.\\
-\end{cases}
-\tag{2}</span></span></p>
+\end{cases} \tag{2}</span></span></p>
 <p><a href="#fig-power-transform" class="quarto-xref">Figure&nbsp;1</a> visualizes these transformations across various <span class="math inline">\lambda</span> values.</p>
-<div id="3f451117" class="cell" data-execution_count="1">
+<div id="89752ca2" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -668,14 +678,10 @@ Figure&nbsp;1: Box-Cox and Yeo-Johnson transformations.
 </figure>
 </div>
 <p>The optimal <span class="math inline">\lambda</span> is typically estimated by maximizing the log-likelihood. For Box-Cox and Yeo-Johnson, the respective log-likelihood functions are:</p>
-<p><span id="eq-box-cox-llf"><span class="math display">
-\ln\mathcal{L}_{\text{BC}}(\lambda, x)=(\lambda-1) \sum_i^n \ln x_i - \frac{n}{2}\ln\sigma^2_{\psi_{\text{BC}}}
-\tag{3}</span></span></p>
-<p><span id="eq-yeo-johnson-llf"><span class="math display">
-\ln\mathcal{L}_{\text{YJ}}(\lambda, x)=(\lambda-1) \sum_i^n \text{sgn} (x_i) \ln(|x_i|+1) - \frac{n}{2}\ln\sigma^2_{\psi_{\text{YJ}}}
-\tag{4}</span></span></p>
-<p>Here, <span class="math inline">\sigma^2_\psi</span> represents the variance of the transformed data, <span class="math inline">\text{Var}[\psi(\lambda,x)]</span>. These log-likelihood functions are concave <span class="citation" data-cites="Kouider1995 Marchand2022">(<a href="#ref-Kouider1995" role="doc-biblioref">Kouider and Chen 1995</a>; <a href="#ref-Marchand2022" role="doc-biblioref">Marchand et al. 2022</a>)</span>, which guarantees a unique maximum. Brent’s method <span class="citation" data-cites="Brent2013">(<a href="#ref-Brent2013" role="doc-biblioref">Brent 2013</a>)</span> is commonly employed for optimization.</p>
-<div id="1574373d" class="cell" data-execution_count="4">
+<p><span id="eq-box-cox-llf"><span class="math display">\ln\mathcal{L}_{\text{BC}}(\lambda, x)=(\lambda-1) \sum_i^n \ln x_i - \frac{n}{2}\ln\sigma^2_{\psi_{\text{BC}}} \tag{3}</span></span></p>
+<p><span id="eq-yeo-johnson-llf"><span class="math display">\ln\mathcal{L}_{\text{YJ}}(\lambda, x)=(\lambda-1) \sum_i^n \text{sgn} (x_i) \ln(|x_i|+1) - \frac{n}{2}\ln\sigma^2_{\psi_{\text{YJ}}} \tag{4}</span></span></p>
+<p>Here, <span class="math inline">\sigma^2_\psi</span> represents the variance of the transformed data, <span class="math inline">\text{Var}[\psi(\lambda,x)]</span>. These log-likelihood functions are concave <span class="citation" data-cites="Kouider1995 Marchand2022">(<a href="#ref-Kouider1995" role="doc-biblioref">Kouider &amp; Chen, 1995</a>; <a href="#ref-Marchand2022" role="doc-biblioref">Marchand et al., 2022</a>)</span>, which guarantees a unique maximum. Brent’s method <span class="citation" data-cites="Brent2013">(<a href="#ref-Brent2013" role="doc-biblioref">Brent, 2013</a>)</span> is commonly employed for optimization.</p>
+<div id="01afdf24" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> brent</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> max_llf(x, llf):</span>
@@ -686,15 +692,15 @@ Figure&nbsp;1: Box-Cox and Yeo-Johnson transformations.
 </section>
 <section id="numerical-instabilities" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="numerical-instabilities"><span class="header-section-number">2</span> Numerical Instabilities</h2>
-<p>Because both transformations involve exponentiation, they are susceptible to numerical overflow. This problem has been observed by <span class="citation" data-cites="Marchand2022">(<a href="#ref-Marchand2022" role="doc-biblioref">Marchand et al. 2022</a>)</span> and discussed in <a href="https://github.com/scikit-learn/scikit-learn/issues/23319">Scikit-learn’s GitHub Issue</a>. Below is an example illustrating the problem using a naive implementation of <a href="#eq-box-cox-llf" class="quarto-xref">Equation&nbsp;3</a>:</p>
-<div id="f904160e" class="cell" data-execution_count="5">
+<p>Because both transformations involve exponentiation, they are susceptible to numerical overflow. This problem has been observed by <span class="citation" data-cites="Marchand2022">(<a href="#ref-Marchand2022" role="doc-biblioref">Marchand et al., 2022</a>)</span> and discussed in <a href="https://github.com/scikit-learn/scikit-learn/issues/23319">Scikit-learn’s GitHub Issue</a>. Below is an example illustrating the problem using a naive implementation of <a href="#eq-box-cox-llf" class="quarto-xref">Equation&nbsp;3</a>:</p>
+<div id="c3eb05f9" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> boxcox_llf_naive(lmb, x):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(x)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    logx <span class="op">=</span> np.log(x)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    logvar <span class="op">=</span> np.log(np.var(boxcox(x, lmb)))</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (lmb <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> np.<span class="bu">sum</span>(logx) <span class="op">-</span> n<span class="op">/</span><span class="dv">2</span> <span class="op">*</span> logvar</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="2559ef27" class="cell" data-execution_count="6">
+<div id="904948e9" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">10</span>, <span class="fl">9.9</span>])</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(max_llf(x, llf<span class="op">=</span>boxcox_llf_naive))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -712,7 +718,7 @@ overflow encountered in reduce
 </div>
 </div>
 <p>Although this returns a <span class="math inline">\lambda</span> value, it produces overflow warnings. A useful diagnostic is to visualize the log-likelihood curve:</p>
-<div id="f39ff4bf" class="cell" data-execution_count="7">
+<div id="3c5792b2" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_llf(x, lb, ub, llf):</span>
@@ -751,8 +757,8 @@ Figure&nbsp;2: Naive log-likelihood computation.
 </section>
 <section id="existing-solutions" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="existing-solutions"><span class="header-section-number">3</span> Existing Solutions</h2>
-<p>The MASS package in R <span class="citation" data-cites="Venables2002">(<a href="#ref-Venables2002" role="doc-biblioref">Venables and Ripley 2002</a>)</span> proposes a simple yet effective trick: divide the data by its mean. This rescales the data and avoids numerical instability without affecting the optimization outcome.</p>
-<div id="cebdc577" class="cell" data-execution_count="9">
+<p>The MASS package in R <span class="citation" data-cites="Venables2002">(<a href="#ref-Venables2002" role="doc-biblioref">Venables &amp; Ripley, 2002</a>)</span> proposes a simple yet effective trick: divide the data by its mean. This rescales the data and avoids numerical instability without affecting the optimization outcome.</p>
+<div id="21be85d5" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>x_dm <span class="op">=</span> x <span class="op">/</span> np.mean(x)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(max_llf(x_dm, llf<span class="op">=</span>boxcox_llf_naive))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -779,40 +785,34 @@ Figure&nbsp;3: Log-likelihood after mean division.
 </div>
 </div>
 <p>To see why this works, consider the log-variance term for <span class="math inline">\lambda \ne 0</span>:</p>
-<p><span id="eq-boxcox-log-var"><span class="math display">
-\begin{align*}
+<p><span id="eq-boxcox-log-var"><span class="math display">\begin{align*}
 &amp;\ln\text{Var}[\psi_{\text{BC}}(\lambda,x)] \\
 =&amp;\ln\text{Var}[(x^\lambda-1)/\lambda] \\
 =&amp;\ln\text{Var}[x^\lambda/\lambda] \\
 =&amp;\ln[\text{Var}(x^\lambda)/\lambda^2] \\
 =&amp;\ln\text{Var}(x^\lambda) - 2\ln|\lambda| \\
-\end{align*}
-\tag{5}</span></span></p>
+\end{align*} \tag{5}</span></span></p>
 <p>If <span class="math inline">x</span> is scaled by a constant <span class="math inline">c &gt; 0</span>:</p>
-<p><span id="eq-boxcox-log-var-mass"><span class="math display">
-\begin{align*}
+<p><span id="eq-boxcox-log-var-mass"><span class="math display">\begin{align*}
 &amp;\ln\text{Var}[\psi_{\text{BC}}(\lambda,x/c)] \\
 =&amp;\ln\text{Var}[(x/c)^\lambda] - 2\ln|\lambda| \\
 =&amp;\ln[\text{Var}(x^\lambda)/c^{2\lambda}] - 2\ln|\lambda| \\
 =&amp;\ln\text{Var}(x^\lambda) - 2\lambda\ln c  - 2\ln|\lambda| \\
 =&amp;\ln\text{Var}[\psi_{\text{BC}}(\lambda,x)] - 2\lambda\ln c \\
-\end{align*}
-\tag{6}</span></span></p>
+\end{align*} \tag{6}</span></span></p>
 <p>Plugging into the log−likelihood:</p>
-<p><span id="eq-boxcox-llf-mass"><span class="math display">
-\begin{align*}
+<p><span id="eq-boxcox-llf-mass"><span class="math display">\begin{align*}
 &amp;\ln\mathcal{L}_{\text{BC}}(\lambda, x/c) \\
 =&amp;(\lambda-1) \sum_i^n \ln(x_i/c) - \frac{n}{2}\ln\text{Var}[\psi_{\text{BC}}(\lambda,x/c)] \\
 =&amp;\ln\mathcal{L}_{\text{BC}}(\lambda, x) - n(\lambda-1)\ln c + n\lambda\ln c \\
 =&amp;\ln\mathcal{L}_{\text{BC}}(\lambda, x) + n\ln c \\
-\end{align*}
-\tag{7}</span></span></p>
+\end{align*} \tag{7}</span></span></p>
 <p>The additive constant <span class="math inline">n\ln c</span> does not affect the maximizer of <span class="math inline">\lambda</span>. However, this trick does not apply to Yeo-Johnson, where scaling alters the optimal parameter (see <a href="#eq-yeo-johnson-llf" class="quarto-xref">Equation&nbsp;4</a>).</p>
 </section>
 <section id="log-domain-computation" class="level2" data-number="4">
 <h2 data-number="4" class="anchored" data-anchor-id="log-domain-computation"><span class="header-section-number">4</span> Log-Domain Computation</h2>
-<p>To address numerical instability for both transformations, log-domain computation <span class="citation" data-cites="Haberland2023">(<a href="#ref-Haberland2023" role="doc-biblioref">Haberland 2023</a>)</span> is effective. It uses the <a href="https://en.wikipedia.org/wiki/LogSumExp">Log-Sum-Exp trick</a> to compute statistics in log domain:</p>
-<div id="ac6e8ec6" class="cell" data-execution_count="11">
+<p>To address numerical instability for both transformations, log-domain computation <span class="citation" data-cites="Haberland2023">(<a href="#ref-Haberland2023" role="doc-biblioref">Haberland, 2023</a>)</span> is effective. It uses the <a href="https://en.wikipedia.org/wiki/LogSumExp">Log-Sum-Exp trick</a> to compute statistics in log domain:</p>
+<div id="159fca5b" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.special <span class="im">import</span> logsumexp</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> log_mean(logx):</span>
@@ -827,7 +827,7 @@ Figure&nbsp;3: Log-likelihood after mean division.
 <span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.real(logsumexp(<span class="dv">2</span> <span class="op">*</span> logxmu)) <span class="op">-</span> np.log(<span class="bu">len</span>(logx))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>This allows direct computation of <span class="math inline">\ln\sigma^2_\psi</span> from <span class="math inline">\ln x</span>. Plugging in <a href="#eq-boxcox-log-var" class="quarto-xref">Equation&nbsp;5</a>, we can compute the log-likelihood in the log-domain.</p>
-<div id="68185dfd" class="cell" data-execution_count="12">
+<div id="a8d99408" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> boxcox_llf(lmb, x):</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(x)</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    logx <span class="op">=</span> np.log(x)</span>
@@ -838,7 +838,7 @@ Figure&nbsp;3: Log-likelihood after mean division.
 <span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (lmb <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> np.<span class="bu">sum</span>(logx) <span class="op">-</span> n<span class="op">/</span><span class="dv">2</span> <span class="op">*</span> logvar</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>This version avoids overflow and reliably returns the optimal <span class="math inline">\lambda</span>.</p>
-<div id="10596589" class="cell" data-execution_count="13">
+<div id="f5f52ce7" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(max_llf(x, llf<span class="op">=</span>boxcox_llf))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>357.55141245531865</code></pre>
@@ -864,7 +864,7 @@ Figure&nbsp;4: Log-likelihood using log-domain computation.
 </div>
 </div>
 <p>The same principle extends to Yeo-Johnson, even for mixed-sign inputs.</p>
-<div id="1066a823" class="cell" data-execution_count="15">
+<div id="09e070cf" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> log_var_yeojohnson(x, lmb):</span>
@@ -878,7 +878,7 @@ Figure&nbsp;4: Log-likelihood using log-domain computation.
 <span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> np.log(np.var(np.log1p(<span class="op">-</span>x)))</span>
 <span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> log_var((<span class="dv">2</span> <span class="op">-</span> lmb) <span class="op">*</span> np.log1p(<span class="op">-</span>x)) <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> np.log(<span class="bu">abs</span>(<span class="dv">2</span> <span class="op">-</span> lmb))</span>
 <span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:  <span class="co"># mixed positive and negtive data</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:  <span class="co"># mixed positive and negative data</span></span>
 <span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>        logyj <span class="op">=</span> np.zeros_like(x, dtype<span class="op">=</span>np.complex128)</span>
 <span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>        pos <span class="op">=</span> x <span class="op">&gt;=</span> <span class="dv">0</span></span>
 <span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a></span>
@@ -913,7 +913,7 @@ Figure&nbsp;4: Log-likelihood using log-domain computation.
 <section id="constrained-optimization" class="level2" data-number="5">
 <h2 data-number="5" class="anchored" data-anchor-id="constrained-optimization"><span class="header-section-number">5</span> Constrained Optimization</h2>
 <p>Even with log-domain computation, applying the transformation using a large absolute value of <span class="math inline">\lambda</span> can result in overflow:</p>
-<div id="a6e3ded7" class="cell" data-execution_count="16">
+<div id="f44f4feb" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>lmax <span class="op">=</span> max_llf(x, llf<span class="op">=</span>boxcox_llf)</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(boxcox(x, lmax))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -922,30 +922,26 @@ Figure&nbsp;4: Log-likelihood using log-domain computation.
 </div>
 <p>To prevent this, we constrain <span class="math inline">\lambda</span> so that the transformed values stay within a safe range.</p>
 <div id="lem-monotone-increase" class="theorem lemma">
-<p><span class="theorem-title"><strong>Lemma 1</strong></span> The transformation <span class="math inline">\psi(\lambda,x)</span> is monotonically increasing in both <span class="math inline">\lambda</span> and <span class="math inline">x</span> <span class="citation" data-cites="Yeo1997">(see <a href="#ref-Yeo1997" role="doc-biblioref">Yeo 1997</a> for Yeo-Johnson proof)</span>.</p>
+<p><span class="theorem-title"><strong>Lemma 1</strong></span> The transformation <span class="math inline">\psi(\lambda,x)</span> is monotonically increasing in both <span class="math inline">\lambda</span> and <span class="math inline">x</span> <span class="citation" data-cites="Yeo1997">(see <a href="#ref-Yeo1997" role="doc-biblioref">I.-K. Yeo, 1997</a> for Yeo-Johnson proof)</span>.</p>
 </div>
 <p>This allows us to bound <span class="math inline">\lambda</span> based on <span class="math inline">\min(x)</span> and <span class="math inline">\max(x)</span>. For Box-Cox, we use <span class="math inline">x=1</span> as a threshold since <span class="math inline">\psi_\text{BC}(\lambda,1)=0</span>:</p>
-<p><span id="eq-boxcox-constraint"><span class="math display">
-\begin{align*}
+<p><span id="eq-boxcox-constraint"><span class="math display">\begin{align*}
 \max_\lambda \quad &amp; \ln\mathcal{L}_{\text{BC}}(\lambda, x) \\
 \textrm{s.t.} \quad &amp; \lambda\le\psi^{-1}_{\text{BC}}(x_{\max},y_{\max}) &amp; \text{if } x_{\max}&gt;1 \\
 &amp; \lambda\ge\psi^{-1}_{\text{BC}}(x_{\min},-y_{\max}) &amp; \text{if } x_{\min}&lt;1 \\
-\end{align*}
-\tag{8}</span></span></p>
+\end{align*} \tag{8}</span></span></p>
 <p>The inverse Box−Cox function is given by:</p>
-<p><span id="eq-boxcox-inverse"><span class="math display">
-\psi^{-1}_{\text{BC}}(x,y)=
--\tfrac{1}{y}-\tfrac{1}{\ln x}W\left(-\tfrac{x^{-1/y}\ln x}{y}\right)
-\tag{9}</span></span></p>
-<div id="9ad440fd" class="cell" data-execution_count="17">
+<p><span id="eq-boxcox-inverse"><span class="math display">\psi^{-1}_{\text{BC}}(x,y)=
+-\tfrac{1}{y}-\tfrac{1}{\ln x}W\left(-\tfrac{x^{-1/y}\ln x}{y}\right) \tag{9}</span></span></p>
+<div id="a6bb217d" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.special <span class="im">import</span> lambertw</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> boxcox_inv_lmbda(x, y):</span>
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    num <span class="op">=</span> lambertw(<span class="op">-</span>(x <span class="op">**</span> (<span class="op">-</span><span class="dv">1</span> <span class="op">/</span> y)) <span class="op">*</span> np.log(x) <span class="op">/</span> y, k<span class="op">=-</span><span class="dv">1</span>)</span>
 <span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span> <span class="op">/</span> y <span class="op">-</span> np.real(num <span class="op">/</span> np.log(x))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="b6e1a89b" class="cell" data-execution_count="18">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> boxcox_constranined_lmax(lmax, x, ymax):</span>
+<div id="72b86759" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> boxcox_constrained_lmax(lmax, x, ymax):</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># x &gt; 1, boxcox(x) &gt; 0; x &lt; 1, boxcox(x) &lt; 0</span></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    xmin, xmax <span class="op">=</span> <span class="bu">min</span>(x), <span class="bu">max</span>(x)</span>
 <span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> xmin <span class="op">&gt;=</span> <span class="dv">1</span>:</span>
@@ -961,18 +957,18 @@ Figure&nbsp;4: Log-likelihood using log-domain computation.
 <span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> lmax</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>This method can be verified by testing different values for <span class="math inline">y_{\max}</span>:</p>
-<div id="fd9940dc" class="cell" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> verify_boxcox_constranined_lmax(x):</span>
+<div id="ae21ad64" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> verify_boxcox_constrained_lmax(x):</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    np.set_printoptions(precision<span class="op">=</span><span class="dv">3</span>)</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    lmax <span class="op">=</span> max_llf(x, llf<span class="op">=</span>boxcox_llf)</span>
 <span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ymax <span class="kw">in</span> [<span class="fl">1e300</span>, <span class="fl">1e100</span>, <span class="fl">1e30</span>, <span class="fl">1e10</span>]:</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>        l <span class="op">=</span> boxcox_constranined_lmax(lmax, x, ymax)</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>        l <span class="op">=</span> boxcox_constrained_lmax(lmax, x, ymax)</span>
 <span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(boxcox(x, l))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="af4e9dcc" class="cell" data-execution_count="20">
+<div id="bf7d6104" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Positive overflow</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">10</span>, <span class="fl">9.9</span>])</span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>verify_boxcox_constranined_lmax(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>verify_boxcox_constrained_lmax(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1.000e+300 1.000e+300 1.000e+300 4.783e+298]
 [1.000e+100 1.000e+100 1.000e+100 3.587e+099]
@@ -980,10 +976,10 @@ Figure&nbsp;4: Log-likelihood using log-domain computation.
 [1.00e+10 1.00e+10 1.00e+10 8.95e+09]</code></pre>
 </div>
 </div>
-<div id="36e3bc1a" class="cell" data-execution_count="21">
+<div id="78d824c7" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Negative overflow</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="fl">0.1</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span>, <span class="fl">0.101</span>])</span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>verify_boxcox_constranined_lmax(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>verify_boxcox_constrained_lmax(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[-1.00e+300 -1.00e+300 -1.00e+300 -4.93e+298]
 [-1.000e+100 -1.000e+100 -1.000e+100 -3.624e+099]
@@ -991,8 +987,8 @@ Figure&nbsp;4: Log-likelihood using log-domain computation.
 [-1.000e+10 -1.000e+10 -1.000e+10 -8.959e+09]</code></pre>
 </div>
 </div>
-<p>The constrained optimization approach can also be extended to Yeo-Johnson, ensures overflow-free transformations even for extreme values.</p>
-<div id="42617a0a" class="cell" data-execution_count="22">
+<p>The constrained optimization approach can also be extended to Yeo-Johnson, ensuring overflow-free transformations even for extreme values.</p>
+<div id="ae7370a6" class="cell" data-execution_count="22">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> yeojohnson_inv_lmbda(x, y):</span>
@@ -1003,7 +999,7 @@ Figure&nbsp;4: Log-likelihood using log-domain computation.
 <span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>        num <span class="op">=</span> lambertw(((<span class="dv">1</span> <span class="op">-</span> x) <span class="op">**</span> (<span class="dv">1</span> <span class="op">/</span> y) <span class="op">*</span> np.log1p(<span class="op">-</span>x)) <span class="op">/</span> y, k<span class="op">=-</span><span class="dv">1</span>)</span>
 <span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span> <span class="op">/</span> y <span class="op">+</span> <span class="dv">2</span> <span class="op">+</span> np.real(num <span class="op">/</span> np.log1p(<span class="op">-</span>x))</span>
 <span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> yeojohnson_constranined_lmax(lmax, x, ymax):</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> yeojohnson_constrained_lmax(lmax, x, ymax):</span>
 <span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># x &gt; 0, yeojohnson(x) &gt; 0; x &lt; 0, yeojohnson(x) &lt; 0</span></span>
 <span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>    xmin, xmax <span class="op">=</span> <span class="bu">min</span>(x), <span class="bu">max</span>(x)</span>
 <span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> xmin <span class="op">&gt;=</span> <span class="dv">0</span>:</span>
@@ -1026,55 +1022,89 @@ Figure&nbsp;4: Log-likelihood using log-domain computation.
 
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-Box1964" class="csl-entry" role="listitem">
-Box, G. E. P., and D. R. Cox. 1964. <span>“An Analysis of Transformations.”</span> <em>Journal of the Royal Statistical Society: Series B (Methodological)</em> 26 (2): 211–43. <a href="https://doi.org/10.1111/j.2517-6161.1964.tb00553.x">https://doi.org/10.1111/j.2517-6161.1964.tb00553.x</a>.
+Box, G. E. P., &amp; Cox, D. R. (1964). An analysis of transformations. <em>Journal of the Royal Statistical Society: Series B (Methodological)</em>, <em>26</em>(2), 211–243. <a href="https://doi.org/10.1111/j.2517-6161.1964.tb00553.x">https://doi.org/10.1111/j.2517-6161.1964.tb00553.x</a>
 </div>
 <div id="ref-Brent2013" class="csl-entry" role="listitem">
-Brent, Richard P. 2013. <em>Algorithms for Minimization Without Derivatives</em>. Dover Books on Mathematics. Dover Publications, Incorporated.
+Brent, R. P. (2013). <em>Algorithms for minimization without derivatives</em>. Dover Publications, Incorporated.
 </div>
 <div id="ref-Haberland2023" class="csl-entry" role="listitem">
-Haberland, Matt. 2023. <em>BUG: Fix Overflow in Stats.yeojohnson</em>. <a href="https://github.com/scipy/scipy/pull/18852#issuecomment-1657858886">https://github.com/scipy/scipy/pull/18852#issuecomment-1657858886</a>.
+Haberland, M. (2023). <em>BUG: Fix overflow in stats.yeojohnson</em>. <a href="https://github.com/scipy/scipy/pull/18852#issuecomment-1657858886">https://github.com/scipy/scipy/pull/18852#issuecomment-1657858886</a>
 </div>
 <div id="ref-Kouider1995" class="csl-entry" role="listitem">
-Kouider, Elies, and Hanfeng Chen. 1995. <span>“Concavity of Box-Cox Log-Likelihood Function.”</span> <em>Statistics &amp; Probability Letters</em> 25 (2): 171–75. <a href="https://doi.org/10.1016/0167-7152(94)00219-X">https://doi.org/10.1016/0167-7152(94)00219-X</a>.
+Kouider, E., &amp; Chen, H. (1995). Concavity of box-cox log-likelihood function. <em>Statistics &amp; Probability Letters</em>, <em>25</em>(2), 171–175. <a href="https://doi.org/10.1016/0167-7152(94)00219-X">https://doi.org/10.1016/0167-7152(94)00219-X</a>
 </div>
 <div id="ref-Marchand2022" class="csl-entry" role="listitem">
-Marchand, Tanguy, Boris Muzellec, Constance Béguier, Jean Ogier du Terrail, and Mathieu Andreux. 2022. <span>“SecureFedYJ: A Safe Feature Gaussianization Protocol for Federated Learning.”</span> <em>Advances in Neural Information Processing Systems</em> 35: 36585–98. <a href="https://doi.org/10.48550/arXiv.2210.01639">https://doi.org/10.48550/arXiv.2210.01639</a>.
+Marchand, T., Muzellec, B., Béguier, C., Ogier du Terrail, J., &amp; Andreux, M. (2022). SecureFedYJ: A safe feature gaussianization protocol for federated learning. <em>Advances in Neural Information Processing Systems</em>, <em>35</em>, 36585–36598. <a href="https://doi.org/10.48550/arXiv.2210.01639">https://doi.org/10.48550/arXiv.2210.01639</a>
 </div>
 <div id="ref-Venables2002" class="csl-entry" role="listitem">
-Venables, W. N., and B. D. Ripley. 2002. <em>Modern Applied Statistics with s</em>. Fourth. Springer. <a href="https://doi.org/10.32614/CRAN.package.MASS">https://doi.org/10.32614/CRAN.package.MASS</a>.
+Venables, W. N., &amp; Ripley, B. D. (2002). <em>Modern applied statistics with s</em> (Fourth). Springer. <a href="https://doi.org/10.32614/CRAN.package.MASS">https://doi.org/10.32614/CRAN.package.MASS</a>
 </div>
 <div id="ref-Yeo1997" class="csl-entry" role="listitem">
-Yeo, In-Kwon. 1997. <span>“A New Family of Power Transformations to Reduce Skewness or Approximate Normality.”</span> PhD thesis, The University of Wisconsin-Madison. <a href="https://www.proquest.com/openview/b7835693052aecd65e635d39a6bd099a/">https://www.proquest.com/openview/b7835693052aecd65e635d39a6bd099a/</a>.
+Yeo, I.-K. (1997). <em>A new family of power transformations to reduce skewness or approximate normality</em> [PhD thesis, The University of Wisconsin-Madison]. <a href="https://www.proquest.com/openview/b7835693052aecd65e635d39a6bd099a/">https://www.proquest.com/openview/b7835693052aecd65e635d39a6bd099a/</a>
 </div>
 <div id="ref-Yeo2000" class="csl-entry" role="listitem">
-Yeo, In‐Kwon, and Richard A. Johnson. 2000. <span>“A New Family of Power Transformations to Improve Normality or Symmetry.”</span> <em>Biometrika</em> 87 (4): 954–59. <a href="https://doi.org/10.1093/biomet/87.4.954">https://doi.org/10.1093/biomet/87.4.954</a>.
+Yeo, I., &amp; Johnson, R. A. (2000). A new family of power transformations to improve normality or symmetry. <em>Biometrika</em>, <em>87</em>(4), 954–959. <a href="https://doi.org/10.1093/biomet/87.4.954">https://doi.org/10.1093/biomet/87.4.954</a>
 </div>
-</div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@misc{power-transform,
+</div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@misc{power-transform,
   author = {Xu, Xuefeng},
   title = {Numerically {Stable} {Power} {Transform}},
   date = {2025-04-14},
   url = {https://xuefeng-xu.github.io/blog/power-transform.html},
   langid = {en}
 }
-</code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-power-transform" class="csl-entry quarto-appendix-citeas" role="listitem">
-Xu, Xuefeng. 2025. <span>“Numerically Stable Power Transform.”</span>
-April 14. <a href="https://xuefeng-xu.github.io/blog/power-transform.html">https://xuefeng-xu.github.io/blog/power-transform.html</a>.
+</code></pre><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-power-transform" class="csl-entry quarto-appendix-citeas" role="listitem">
+Xu, X. (2025, April 14). <em>Numerically Stable Power Transform</em>. <a href="https://xuefeng-xu.github.io/blog/power-transform.html">https://xuefeng-xu.github.io/blog/power-transform.html</a>
 </div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1149,11 +1179,34 @@ April 14. <a href="https://xuefeng-xu.github.io/blog/power-transform.html">https
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/xuefeng-xu\.github\.io");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1162,13 +1215,79 @@ April 14. <a href="https://xuefeng-xu.github.io/blog/power-transform.html">https
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-            // target, if specified
-            link.setAttribute("target", "_blank");
-            if (link.getAttribute("rel") === null) {
+            // an explicit target wins over the site-wide setting
+            if (link.getAttribute("target") === null) {
+              link.setAttribute("target", "_blank");
+            }
+            if (link.getAttribute("rel") === null && opensNewContext(link)) {
               link.setAttribute("rel", "noopener");
             }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1182,6 +1301,7 @@ April 14. <a href="https://xuefeng-xu.github.io/blog/power-transform.html">https
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1226,44 +1346,54 @@ April 14. <a href="https://xuefeng-xu.github.io/blog/power-transform.html">https
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1362,6 +1492,9 @@ April 14. <a href="https://xuefeng-xu.github.io/blog/power-transform.html">https
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 <input type="hidden" id="giscus-base-theme" value="light">
 <input type="hidden" id="giscus-alt-theme" value="dark">
 <script>
@@ -1398,13 +1531,13 @@ April 14. <a href="https://xuefeng-xu.github.io/blog/power-transform.html">https
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>© 2026 <a href="..">Xuefeng Xu</a><br> License <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</div>   
     <div class="nav-footer-center">
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/xuefeng-xu/xuefeng-xu.github.io/blob/master/blog/power-transform.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>© 2026 <a href="..">Xuefeng Xu</a><br> License <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>Powered by <a href="https://quarto.org">Quarto</a><br> Hosted on <a href="https://pages.github.com">GitHub</a></p>
 </div>
   </div>
 </footer>

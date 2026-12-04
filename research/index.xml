@@ -9,7 +9,7 @@
 <link>https://xuefeng-xu.github.io/research/</link>
 <atom:link href="https://xuefeng-xu.github.io/research/index.xml" rel="self" type="application/rss+xml"/>
 <description>Xuefeng Xu&#39;s Research</description>
-<generator>quarto-1.10.18</generator>
+<generator>quarto-1.12.3</generator>
 <lastBuildDate>Sat, 26 Sep 2026 23:00:00 GMT</lastBuildDate>
 <item>
   <title>Federated Computation of ROC and PR Curves</title>
@@ -17,6 +17,7 @@
   <description><![CDATA[ Privacy-preserving ROC/PR curve approximation for federated learning. ]]></description>
   <guid>https://xuefeng-xu.github.io/research/fedcurve/</guid>
   <pubDate>Sat, 26 Sep 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://xuefeng-xu.github.io/research/fedcurve/img/approx-roc.png" medium="image" type="image/png" height="144" width="144"/>
 </item>
 <item>
   <title>FedPS: Federated Preprocessing for structured data via aggregated Statistics</title>
@@ -24,6 +25,7 @@
   <description><![CDATA[ A framework for preprocessing tabular data in federated learning. ]]></description>
   <guid>https://xuefeng-xu.github.io/research/fedps/</guid>
   <pubDate>Sun, 13 Sep 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://xuefeng-xu.github.io/research/fedps/img/overview.png" medium="image" type="image/png" height="79" width="144"/>
 </item>
 <item>
   <title>Power Transform Revisited: Numerically Stable, and Federated</title>
@@ -31,6 +33,7 @@
   <description><![CDATA[ Numerically stable power transforms with an extension to federated learning. ]]></description>
   <guid>https://xuefeng-xu.github.io/research/powertf/</guid>
   <pubDate>Thu, 12 Feb 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://xuefeng-xu.github.io/research/powertf/img/tree-queue.png" medium="image" type="image/png" height="90" width="144"/>
 </item>
 </channel>
 </rss>

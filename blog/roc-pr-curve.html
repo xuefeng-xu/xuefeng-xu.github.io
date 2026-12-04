@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.12.3">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -68,6 +68,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -83,6 +84,26 @@ div.csl-right-inline {
 }
 div.csl-indent {
   margin-left: 2em;
+}@media print {
+  html {
+    color-scheme: light only;
+  }
+  html, body, pre, code {
+    background-color: transparent;
+  }
+  body, a, a:visited, blockquote {
+    color: black;
+  }
+  pre, code {
+    padding: 0;
+  }
+  p, h2, h3 {
+    orphans: 3;
+    widows: 3;
+  }
+  h2, h3, h4 {
+    page-break-after: avoid;
+  }
 }</style>
 
 
@@ -96,21 +117,22 @@ div.csl-indent {
 <link href="../img/goose.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-7749293871c339a7c6910f03739b02b3.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/quarto-axe/axe.min.js"></script>
 <script src="../site_libs/quarto-axe/axe-check.js" type="module"></script>
 <script id="quarto-axe-checker-options" type="text/plain">dHJ1ZQ==</script>
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-306a71d23513db73bc208cb2cc005136.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-7a7a7e64bc2a23f141cc9cfc011b9533.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-306a71d23513db73bc208cb2cc005136.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7ec610fc07a0595a4f4e663b35fb16e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f4a507c02aac1e8bd80acbe81a5fe431.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7ec610fc07a0595a4f4e663b35fb16e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -203,8 +225,6 @@ window.Quarto = {
 <meta name="twitter:title" content="ROC, PR, and PRG Curves – Xuefeng Xu">
 <meta name="twitter:description" content="Graphical tools for evaluating classification models, highlighting trade-offs in model performance.">
 <meta name="twitter:image" content="https://xuefeng-xu.github.io/blog/roc-pr-curve_files/figure-html/fig-rocch-output-1.png">
-<meta name="twitter:image-height" content="603">
-<meta name="twitter:image-width" content="604">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="citation_title" content="ROC, PR, and PRG Curves">
 <meta name="citation_author" content="Xuefeng Xu">
@@ -214,32 +234,14 @@ window.Quarto = {
 <meta name="citation_online_date" content="2025-07-31">
 <meta name="citation_fulltext_html_url" content="https://xuefeng-xu.github.io/blog/roc-pr-curve.html">
 <meta name="citation_language" content="en">
-<meta name="citation_reference" content="citation_title=A method for constructing local monotone piecewise cubic interpolants;,citation_author=F. N. Fritsch;,citation_author=J. Butland;,citation_publication_date=1984;,citation_cover_date=1984;,citation_year=1984;,citation_issue=2;,citation_doi=10.1137/0905021;,citation_volume=5;,citation_journal_title=SIAM Journal on Scientific and Statistical Computing;">
-<meta name="citation_reference" content="citation_title=Monotone piecewise cubic interpolation;,citation_author=F. N. Fritsch;,citation_author=R. E. Carlson;,citation_publication_date=1980;,citation_cover_date=1980;,citation_year=1980;,citation_issue=2;,citation_doi=10.1137/0717021;,citation_volume=17;,citation_journal_title=SIAM Journal on Numerical Analysis;">
-<meta name="citation_reference" content="citation_title=Numerical computing with matlab;,citation_author=Cleve B. Moler;,citation_publication_date=2004;,citation_cover_date=2004;,citation_year=2004;,citation_doi=10.1137/1.9780898717952.ch3;">
-<meta name="citation_reference" content="citation_title=An analysis of transformations;,citation_author=G. E. P. Box;,citation_author=D. R. Cox;,citation_publication_date=1964-12;,citation_cover_date=1964-12;,citation_year=1964;,citation_issue=2;,citation_doi=10.1111/j.2517-6161.1964.tb00553.x;,citation_volume=26;,citation_journal_title=Journal of the Royal Statistical Society: Series B (Methodological);">
-<meta name="citation_reference" content="citation_title=Concavity of box-cox log-likelihood function;,citation_author=Elies Kouider;,citation_author=Hanfeng Chen;,citation_publication_date=1995;,citation_cover_date=1995;,citation_year=1995;,citation_issue=2;,citation_doi=10.1016/0167-7152(94)00219-X;,citation_volume=25;,citation_journal_title=Statistics &amp;amp;amp; Probability Letters;">
-<meta name="citation_reference" content="citation_title=A new family of power transformations to reduce skewness or approximate normality;,citation_author=In-Kwon Yeo;,citation_publication_date=1997;,citation_cover_date=1997;,citation_year=1997;,citation_fulltext_html_url=https://www.proquest.com/openview/b7835693052aecd65e635d39a6bd099a/;,citation_dissertation_institution=The University of Wisconsin-Madison;">
-<meta name="citation_reference" content="citation_title=A new family of power transformations to improve normality or symmetry;,citation_author=In‐Kwon Yeo;,citation_author=Richard A. Johnson;,citation_publication_date=2000-12;,citation_cover_date=2000-12;,citation_year=2000;,citation_issue=4;,citation_doi=10.1093/biomet/87.4.954;,citation_volume=87;,citation_journal_title=Biometrika;">
-<meta name="citation_reference" content="citation_title=Modern applied statistics with s;,citation_author=W. N. Venables;,citation_author=B. D. Ripley;,citation_publication_date=2002;,citation_cover_date=2002;,citation_year=2002;,citation_fulltext_html_url=https://www.stats.ox.ac.uk/pub/MASS4/;,citation_doi=10.32614/CRAN.package.MASS;">
-<meta name="citation_reference" content="citation_title=Algorithms for minimization without derivatives;,citation_author=Richard P. Brent;,citation_publication_date=2013;,citation_cover_date=2013;,citation_year=2013;,citation_isbn=9780486143682;,citation_series_title=Dover books on mathematics;">
-<meta name="citation_reference" content="citation_title=SecureFedYJ: A safe feature gaussianization protocol for federated learning;,citation_author=Tanguy Marchand;,citation_author=Boris Muzellec;,citation_author=Constance Béguier;,citation_author=Jean Ogier du Terrail;,citation_author=Mathieu Andreux;,citation_publication_date=2022;,citation_cover_date=2022;,citation_year=2022;,citation_doi=10.48550/arXiv.2210.01639;,citation_volume=35;,citation_conference_title=Advances in neural information processing systems;,citation_conference=Curran Associates, Inc.;">
-<meta name="citation_reference" content="citation_title=BUG: Fix overflow in stats.yeojohnson;,citation_author=Matt Haberland;,citation_publication_date=2023-07;,citation_cover_date=2023-07;,citation_year=2023;,citation_fulltext_html_url=https://github.com/scipy/scipy/pull/18852#issuecomment-1657858886;">
-<meta name="citation_reference" content="citation_title=Robust classification for imprecise environments;,citation_author=Foster J. Provost;,citation_author=Tom Fawcett;,citation_publication_date=2001;,citation_cover_date=2001;,citation_year=2001;,citation_issue=3;,citation_doi=10.1023/A:1007601015854;,citation_volume=42;,citation_journal_title=Machine Learning;">
-<meta name="citation_reference" content="citation_title=The relationship between precision-recall and ROC curves;,citation_author=Jesse Davis;,citation_author=Mark Goadrich;,citation_publication_date=2006;,citation_cover_date=2006;,citation_year=2006;,citation_doi=10.1145/1143844.1143874;,citation_conference_title=Proceedings of the 23rd international conference on machine learning;,citation_conference=Association for Computing Machinery;,citation_series_title=ICML ’06;">
-<meta name="citation_reference" content="citation_title=An introduction to ROC analysis;,citation_author=Tom Fawcett;,citation_publication_date=2006;,citation_cover_date=2006;,citation_year=2006;,citation_issue=8;,citation_doi=10.1016/j.patrec.2005.10.010;,citation_volume=27;,citation_journal_title=Pattern Recognition Letters;">
-<meta name="citation_reference" content="citation_title=Precision-recall-gain curves: PR analysis done right;,citation_author=Peter Flach;,citation_author=Meelis Kull;,citation_publication_date=2015;,citation_cover_date=2015;,citation_year=2015;,citation_fulltext_html_url=http://papers.nips.cc/paper/by-source-2015-535;,citation_volume=28;,citation_conference_title=Advances in neural information processing systems;,citation_conference=Curran Associates, Inc.;">
-<meta name="citation_reference" content="citation_title=The effect of class imbalance on precision-recall curves;,citation_author=Christopher K. I. Williams;,citation_publication_date=2021-04;,citation_cover_date=2021-04;,citation_year=2021;,citation_issue=4;,citation_doi=10.1162/neco_a_01362;,citation_volume=33;,citation_journal_title=Neural Computation;">
-<meta name="citation_reference" content="citation_title=Note on a method for calculating corrected sums of squares and products;,citation_author=B. P. Welford;,citation_publication_date=1962;,citation_cover_date=1962;,citation_year=1962;,citation_issue=3;,citation_doi=10.1080/00401706.1962.10490022;,citation_volume=4;,citation_journal_title=Technometrics;,citation_publisher=ASA Website;">
-<meta name="citation_reference" content="citation_title=Comparison of several algorithms for computing sample means and variances;,citation_author=Robert F. Ling;,citation_publication_date=1974;,citation_cover_date=1974;,citation_year=1974;,citation_issue=348;,citation_doi=10.1080/01621459.1974.10480219;,citation_volume=69;,citation_journal_title=Journal of the American Statistical Association;,citation_publisher=ASA Website;">
-<meta name="citation_reference" content="citation_title=Updating formulae and a pairwise algorithm for computing sample variances;,citation_author=T. F. Chan;,citation_author=G. H. Golub;,citation_author=R. J. LeVeque;,citation_publication_date=1982;,citation_cover_date=1982;,citation_year=1982;,citation_doi=10.1007/978-3-642-51461-6_3;,citation_conference_title=COMPSTAT 1982 5th symposium held at toulouse 1982;,citation_conference=Physica-Verlag HD;">
-<meta name="citation_reference" content="citation_title=Algorithms for computing the sample variance: Analysis and recommendations;,citation_author=Tony F. Chan;,citation_author=Gene H. Golub;,citation_author=Randall J. Leveque;,citation_publication_date=1983;,citation_cover_date=1983;,citation_year=1983;,citation_issue=3;,citation_doi=10.1080/00031305.1983.10483115;,citation_volume=37;,citation_journal_title=The American Statistician;,citation_publisher=ASA Website;">
-<meta name="citation_reference" content="citation_title=Speeding up the xbox recommender system using a euclidean transformation for inner-product spaces;,citation_author=Yoram Bachrach;,citation_author=Yehuda Finkelstein;,citation_author=Ran Gilad-Bachrach;,citation_author=Liran Katzir;,citation_author=Noam Koenigstein;,citation_author=Nir Nice;,citation_author=Ulrich Paquet;,citation_publication_date=2014;,citation_cover_date=2014;,citation_year=2014;,citation_doi=10.1145/2645710.2645741;,citation_conference_title=Proceedings of the 8th ACM conference on recommender systems;,citation_conference=Association for Computing Machinery;,citation_series_title=RecSys ’14;">
-<meta name="citation_reference" content="citation_title=The faiss library;,citation_author=Matthijs Douze;,citation_author=Alexandr Guzhva;,citation_author=Chengqi Deng;,citation_author=Jeff Johnson;,citation_author=Gergely Szilvasy;,citation_author=Pierre-Emmanuel Mazaré;,citation_author=Maria Lomeli;,citation_author=Lucas Hosseini;,citation_author=Hervé Jégou;,citation_publication_date=2025;,citation_cover_date=2025;,citation_year=2025;,citation_fulltext_html_url=https://arxiv.org/abs/2401.08281;">
-<meta name="citation_reference" content="citation_title=Non-metric similarity graphs for maximum inner product search;,citation_author=Stanislav Morozov;,citation_author=Artem Babenko;,citation_publication_date=2018;,citation_cover_date=2018;,citation_year=2018;,citation_fulltext_html_url=http://papers.nips.cc/paper/by-source-2018-2294;,citation_conference_title=Proceedings of the 32nd international conference on neural information processing systems;,citation_conference=Curran Associates Inc.;,citation_series_title=NIPS’18;">
+<meta name="citation_reference" content="citation_title=Robust classification for imprecise environments; citation_author=Foster J. Provost; citation_author=Tom Fawcett; citation_publication_date=2001; citation_cover_date=2001; citation_year=2001; citation_issue=3; citation_doi=10.1023/A:1007601015854; citation_volume=42; citation_firstpage=203; citation_lastpage=231; citation_journal_title=Machine Learning;">
+<meta name="citation_reference" content="citation_title=The relationship between precision-recall and ROC curves; citation_author=Jesse Davis; citation_author=Mark Goadrich; citation_publication_date=2006; citation_cover_date=2006; citation_year=2006; citation_doi=10.1145/1143844.1143874; citation_firstpage=233; citation_lastpage=240; citation_conference_title=Proceedings of the 23rd international conference on machine learning; citation_conference=Association for Computing Machinery; citation_series_title=ICML ’06;">
+<meta name="citation_reference" content="citation_title=An introduction to ROC analysis; citation_author=Tom Fawcett; citation_publication_date=2006; citation_cover_date=2006; citation_year=2006; citation_issue=8; citation_doi=10.1016/j.patrec.2005.10.010; citation_volume=27; citation_firstpage=861; citation_lastpage=874; citation_journal_title=Pattern Recognition Letters;">
+<meta name="citation_reference" content="citation_title=Precision-recall-gain curves: PR analysis done right; citation_author=Peter Flach; citation_author=Meelis Kull; citation_publication_date=2015; citation_cover_date=2015; citation_year=2015; citation_fulltext_html_url=http://papers.nips.cc/paper/by-source-2015-535; citation_volume=28; citation_conference_title=Advances in neural information processing systems; citation_conference=Curran Associates, Inc.;">
+<meta name="citation_reference" content="citation_title=The effect of class imbalance on precision-recall curves; citation_author=Christopher K. I. Williams; citation_publication_date=2021-04; citation_cover_date=2021-04; citation_year=2021; citation_issue=4; citation_doi=10.1162/neco_a_01362; citation_volume=33; citation_firstpage=853; citation_lastpage=857; citation_journal_title=Neural Computation;">
 </head>
 
-<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -262,6 +264,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -291,13 +294,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -392,6 +401,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -401,6 +411,7 @@ window.Quarto = {
         return;
       const alternate = e.matches
       toggleColorMode(alternate);
+      refreshSafariScrollbar();
       localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
       toggleGiscusIfUsed(alternate, darkModeDefault);
     });
@@ -414,15 +425,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Xuefeng Xu</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -462,8 +472,9 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -508,8 +519,8 @@ window.Quarto = {
   
   </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
@@ -538,7 +549,7 @@ window.Quarto = {
 </div></div>
     </div>
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content">
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 
 
@@ -589,14 +600,12 @@ Table&nbsp;1: The Confusion Matrix
 </figure>
 </div>
 <p>The ROC curve plots TPR vs.&nbsp;FPR, where:</p>
-<p><span id="eq-tpr-fpr"><span class="math display">
-\begin{align*}
+<p><span id="eq-tpr-fpr"><span class="math display">\begin{align*}
 \text{TPR}&amp;=\text{TP}/\text{P}, \\
 \text{FPR}&amp;=\text{FP}/\text{N}.
-\end{align*}
-\tag{1}</span></span></p>
-<p>A simple algorithm constructs the ROC curve: (i) Sort predictions in descending score order. (ii) Sweep thresholds across scores, updating TP and FP counts <span class="citation" data-cites="Fawcett2006">(<a href="#ref-Fawcett2006" role="doc-biblioref">Fawcett 2006</a>)</span>.</p>
-<div id="b793bbd0" class="cell" data-execution_count="1">
+\end{align*} \tag{1}</span></span></p>
+<p>A simple algorithm constructs the ROC curve: (i) Sort predictions in descending score order. (ii) Sweep thresholds across scores, updating TP and FP counts <span class="citation" data-cites="Fawcett2006">(<a href="#ref-Fawcett2006" role="doc-biblioref">Fawcett, 2006</a>)</span>.</p>
+<div id="6cd8bfbf" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-1"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-1-1"><a href="#annotated-cell-1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="annotated-cell-1-2"><a href="#annotated-cell-1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="annotated-cell-1-3"><a href="#annotated-cell-1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> count_fp_tp(y_true, y_score):</span>
@@ -629,7 +638,7 @@ Table&nbsp;1: The Confusion Matrix
 </dl>
 </div>
 </div>
-<div id="41a54e1e" class="cell" data-execution_count="2">
+<div id="f816856a" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> roc_curve(y_true, y_score):</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    fps, tps, thresholds <span class="op">=</span> count_fp_tp(y_true, y_score)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    fpr <span class="op">=</span> fps <span class="op">/</span> <span class="bu">sum</span>(y_true <span class="op">==</span> <span class="dv">0</span>)</span>
@@ -637,7 +646,7 @@ Table&nbsp;1: The Confusion Matrix
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> fpr, tpr, thresholds</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The ROC curve is always monotonically non-decreasing, starting at <span class="math inline">(0, 0)</span> for the highest threshold and ending at <span class="math inline">(1, 1)</span> for the lowest threshold. Points are connected using linear interpolation. A random classifier lies along <span class="math inline">y=x</span>, while curves closer to the top-left indicate better performance.</p>
-<div id="d210fdfc" class="cell" data-execution_count="3">
+<div id="e1a74714" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -703,8 +712,8 @@ Figure&nbsp;1: ROC curve.
 </section>
 <section id="roc-convex-hull" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="roc-convex-hull"><span class="header-section-number">2</span> ROC Convex Hull</h2>
-<p>The ROC <a href="https://en.wikipedia.org/wiki/Convex_hull">Convex Hull</a> (ROCCH) highlights potentially optimal performance of a classifier (or a set of classifiers) by connecting upper boundary points <span class="citation" data-cites="Provost2001">(<a href="#ref-Provost2001" role="doc-biblioref">Provost and Fawcett 2001</a>)</span>. It can be computed via algorithms like the <a href="https://en.wikibooks.org/wiki/Algorithm_Implementation/Geometry/Convex_hull/Monotone_chain#Python">Monotone chain algorithm</a>.</p>
-<div id="077c62c1" class="cell" data-execution_count="5">
+<p>The ROC <a href="https://en.wikipedia.org/wiki/Convex_hull">Convex Hull</a> (ROCCH) highlights potentially optimal performance of a classifier (or a set of classifiers) by connecting upper boundary points <span class="citation" data-cites="Provost2001">(<a href="#ref-Provost2001" role="doc-biblioref">Provost &amp; Fawcett, 2001</a>)</span>. It can be computed via algorithms like the <a href="https://en.wikibooks.org/wiki/Algorithm_Implementation/Geometry/Convex_hull/Monotone_chain#Python">Monotone chain algorithm</a>.</p>
+<div id="c76d86ad" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> convex_hull(points):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    points <span class="op">=</span> <span class="bu">sorted</span>(<span class="bu">set</span>(points))</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -746,11 +755,9 @@ Figure&nbsp;2: ROC Convex Hull (ROCCH).
 <section id="pr-curve" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="pr-curve"><span class="header-section-number">3</span> PR Curve</h2>
 <p>PR curves plot Precision vs.&nbsp;Recall. Recall equals TPR, while Precision is:</p>
-<p><span id="eq-prec"><span class="math display">
-\text{Prec}=\frac{\text{TP}}{\text{TP}+\text{FP}}
-\tag{2}</span></span></p>
-<p>PR curves start at <span class="math inline">(0, 1)</span> and end at <span class="math inline">(1, \frac{\text{P}}{\text{P}+\text{N}})</span>, where the endpoint reflects the proportion of positive samples. Because Precision depends on both TP and FP, the PR curve is non-monotonic and can decrease as Recall increases. Moreover, it is highly influenced by class imbalance <span class="citation" data-cites="Williams2021">(<a href="#ref-Williams2021" role="doc-biblioref">Williams 2021</a>)</span>. For a random classifier, the PR curve is a horizontal line at <span class="math inline">y = \frac{\text{P}}{\text{P}+\text{N}}</span>, whereas curves closer to the top-right indicate stronger performance.</p>
-<div id="26b57879" class="cell" data-execution_count="7">
+<p><span id="eq-prec"><span class="math display">\text{Prec}=\frac{\text{TP}}{\text{TP}+\text{FP}} \tag{2}</span></span></p>
+<p>PR curves start at <span class="math inline">(0, 1)</span> and end at <span class="math inline">(1, \frac{\text{P}}{\text{P}+\text{N}})</span>, where the endpoint reflects the proportion of positive samples. Because Precision depends on both TP and FP, the PR curve is non-monotonic and can decrease as Recall increases. Moreover, it is highly influenced by class imbalance <span class="citation" data-cites="Williams2021">(<a href="#ref-Williams2021" role="doc-biblioref">Williams, 2021</a>)</span>. For a random classifier, the PR curve is a horizontal line at <span class="math inline">y = \frac{\text{P}}{\text{P}+\text{N}}</span>, whereas curves closer to the top-right indicate stronger performance.</p>
+<div id="4c4e2d99" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pr_curve(y_true, y_score):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    fps, tps, thresholds <span class="op">=</span> count_fp_tp(y_true, y_score)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -761,13 +768,11 @@ Figure&nbsp;2: ROC Convex Hull (ROCCH).
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    recall <span class="op">=</span> tps <span class="op">/</span> <span class="bu">sum</span>(y_true <span class="op">==</span> <span class="dv">1</span>)</span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.flip(precision), np.flip(recall), np.flip(thresholds)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Although ROC and PR curves are mathematically related, linear interpolation is incorrect for PR curves, as it yields overly optimistic estimates of performance <span class="citation" data-cites="Davis2006">(<a href="#ref-Davis2006" role="doc-biblioref">Davis and Goadrich 2006</a>)</span>. Precision does not necessarily vary linearly with Recall, so naive interpolation misrepresents true model behavior.</p>
+<p>Although ROC and PR curves are mathematically related, linear interpolation is incorrect for PR curves, as it yields overly optimistic estimates of performance <span class="citation" data-cites="Davis2006">(<a href="#ref-Davis2006" role="doc-biblioref">Davis &amp; Goadrich, 2006</a>)</span>. Precision does not necessarily vary linearly with Recall, so naive interpolation misrepresents true model behavior.</p>
 <p>To illustrate this, we convert the ROC Convex Hull (ROCCH) into PR space, treating it as the potential optimal PR curve. Using <a href="#eq-prec-tpr-fpr" class="quarto-xref">Equation&nbsp;3</a>, we express Precision in terms of TPR and FPR:</p>
-<p><span id="eq-prec-tpr-fpr"><span class="math display">
-\text{Prec}=\frac{\text{P}\cdot\text{TPR}}{\text{P}\cdot\text{TPR}+\text{N}\cdot\text{FPR}}
-=\frac{1}{1+\frac{\text{N}}{\text{P}}\cdot\frac{\text{FPR}}{\text{TPR}}}
-\tag{3}</span></span></p>
-<div id="d4f2791f" class="cell" data-execution_count="8">
+<p><span id="eq-prec-tpr-fpr"><span class="math display">\text{Prec}=\frac{\text{P}\cdot\text{TPR}}{\text{P}\cdot\text{TPR}+\text{N}\cdot\text{FPR}}
+=\frac{1}{1+\frac{\text{N}}{\text{P}}\cdot\frac{\text{FPR}}{\text{TPR}}} \tag{3}</span></span></p>
+<div id="ce6a7d98" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.interpolate <span class="im">import</span> interp1d</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pr_from_roc(fpr, tpr, neg_to_pos):</span>
@@ -814,7 +819,7 @@ Figure&nbsp;3: PR space conversion of ROCCH.
 </div>
 </div>
 </div>
-<p>The converted ROCCH dominates the PR space but is clearly non-linear, lying beneath its own linear interpolation (dotted line). This confirms that PR curves cannot be linearly interpolated. Scikit-learn’s <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.PrecisionRecallDisplay.html">PrecisionRecallDisplay</a> instead uses step-wise interpolation, consistent with <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html">average_precision_score</a>. This ensures that the area under the PR curve equals the average precision.</p>
+<p>The converted ROCCH dominates the PR space but is clearly non-linear, lying beneath its own linear interpolation (dotted line). This confirms that PR curves cannot be linearly interpolated. Scikit-learn’s <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.PrecisionRecallDisplay.html"><code>PrecisionRecallDisplay</code></a> instead uses step-wise interpolation, consistent with <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html"><code>average_precision_score</code></a>. This ensures that the area under the PR curve equals the average precision.</p>
 <div id="cell-fig-pr-sklearn" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>pos_frac <span class="op">=</span> <span class="bu">sum</span>(y_true <span class="op">==</span> <span class="dv">1</span>) <span class="op">/</span> <span class="bu">len</span>(y_true)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>plot_curve(recall, precision, <span class="st">"PR"</span>, pos_frac, drawstyle<span class="op">=</span><span class="st">"steps-post"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -834,15 +839,13 @@ Figure&nbsp;4: PR curve (Scikit-learn).
 </section>
 <section id="prg-curve" class="level2" data-number="4">
 <h2 data-number="4" class="anchored" data-anchor-id="prg-curve"><span class="header-section-number">4</span> PRG Curve</h2>
-<p>ROC curves benefit from linear interpolation and universal baselines, whereas PR curves lack these properties. To address this, <span class="citation" data-cites="Flach2015">Flach and Kull (<a href="#ref-Flach2015" role="doc-biblioref">2015</a>)</span> proposed the Precision–Recall-Gain (PRG) curve, which transforms Precision and Recall into Gains and plots these Precision Gain and Recall Gain within the unit square:</p>
-<p><span id="eq-prec-rec-gain"><span class="math display">
-\begin{align*}
+<p>ROC curves benefit from linear interpolation and universal baselines, whereas PR curves lack these properties. To address this, <span class="citation" data-cites="Flach2015">Flach &amp; Kull (<a href="#ref-Flach2015" role="doc-biblioref">2015</a>)</span> proposed the Precision–Recall-Gain (PRG) curve, which transforms Precision and Recall into Gains and plots these Precision Gain and Recall Gain within the unit square:</p>
+<p><span id="eq-prec-rec-gain"><span class="math display">\begin{align*}
 \text{PrecG}&amp;=\frac{\text{Prec}-\pi}{(1-\pi)\text{Prec}}, \\
 \text{RecG}&amp;=\frac{\text{Rec}-\pi}{(1-\pi)\text{Rec}},
-\end{align*}
-\tag{4}</span></span></p>
+\end{align*} \tag{4}</span></span></p>
 <p>where <span class="math inline">\pi=\frac{\text{P}}{\text{P}+\text{N}}</span> is the positive class fraction. Notably, Gains can be negative, and such points are typically omitted from the PRG curve.</p>
-<div id="86e566c9" class="cell" data-execution_count="11">
+<div id="ccbadc10" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> prg_curve(y_true, y_score):</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    prec, rec, thresholds <span class="op">=</span> pr_curve(y_true, y_score)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    pos_frac <span class="op">=</span> <span class="bu">sum</span>(y_true <span class="op">==</span> <span class="dv">0</span>) <span class="op">/</span> <span class="bu">len</span>(y_true)</span>
@@ -877,45 +880,80 @@ Figure&nbsp;5: PRG curve.
 
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-Davis2006" class="csl-entry" role="listitem">
-Davis, Jesse, and Mark Goadrich. 2006. <span>“The Relationship Between Precision-Recall and ROC Curves.”</span> <em>Proceedings of the 23rd International Conference on Machine Learning</em> (New York, NY, USA), ICML ’06, 233–40. <a href="https://doi.org/10.1145/1143844.1143874">https://doi.org/10.1145/1143844.1143874</a>.
+Davis, J., &amp; Goadrich, M. (2006). The relationship between precision-recall and ROC curves. <em>Proceedings of the 23rd International Conference on Machine Learning, ICML ’06</em>, 233–240. <a href="https://doi.org/10.1145/1143844.1143874">https://doi.org/10.1145/1143844.1143874</a>
 </div>
 <div id="ref-Fawcett2006" class="csl-entry" role="listitem">
-Fawcett, Tom. 2006. <span>“An Introduction to ROC Analysis.”</span> <em>Pattern Recognition Letters</em> 27 (8): 861–74. <a href="https://doi.org/10.1016/j.patrec.2005.10.010">https://doi.org/10.1016/j.patrec.2005.10.010</a>.
+Fawcett, T. (2006). An introduction to ROC analysis. <em>Pattern Recognition Letters</em>, <em>27</em>(8), 861–874. <a href="https://doi.org/10.1016/j.patrec.2005.10.010">https://doi.org/10.1016/j.patrec.2005.10.010</a>
 </div>
 <div id="ref-Flach2015" class="csl-entry" role="listitem">
-Flach, Peter, and Meelis Kull. 2015. <span>“Precision-Recall-Gain Curves: PR Analysis Done Right.”</span> <em>Advances in Neural Information Processing Systems</em> 28. <a href="http://papers.nips.cc/paper/by-source-2015-535">http://papers.nips.cc/paper/by-source-2015-535</a>.
+Flach, P., &amp; Kull, M. (2015). Precision-recall-gain curves: PR analysis done right. <em>Advances in Neural Information Processing Systems</em>, <em>28</em>. <a href="http://papers.nips.cc/paper/by-source-2015-535">http://papers.nips.cc/paper/by-source-2015-535</a>
 </div>
 <div id="ref-Provost2001" class="csl-entry" role="listitem">
-Provost, Foster J., and Tom Fawcett. 2001. <span>“Robust Classification for Imprecise Environments.”</span> <em>Machine Learning</em> 42 (3): 203–31. <a href="https://doi.org/10.1023/A:1007601015854">https://doi.org/10.1023/A:1007601015854</a>.
+Provost, F. J., &amp; Fawcett, T. (2001). Robust classification for imprecise environments. <em>Machine Learning</em>, <em>42</em>(3), 203–231. <a href="https://doi.org/10.1023/A:1007601015854">https://doi.org/10.1023/A:1007601015854</a>
 </div>
 <div id="ref-Williams2021" class="csl-entry" role="listitem">
-Williams, Christopher K. I. 2021. <span>“The Effect of Class Imbalance on Precision-Recall Curves.”</span> <em>Neural Computation</em> 33 (4): 853–57. <a href="https://doi.org/10.1162/neco_a_01362">https://doi.org/10.1162/neco_a_01362</a>.
+Williams, C. K. I. (2021). The effect of class imbalance on precision-recall curves. <em>Neural Computation</em>, <em>33</em>(4), 853–857. <a href="https://doi.org/10.1162/neco_a_01362">https://doi.org/10.1162/neco_a_01362</a>
 </div>
-</div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@misc{roc-pr-curve,
+</div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@misc{roc-pr-curve,
   author = {Xu, Xuefeng},
   title = {ROC, {PR,} and {PRG} {Curves}},
   date = {2025-07-31},
   url = {https://xuefeng-xu.github.io/blog/roc-pr-curve.html},
   langid = {en}
 }
-</code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-roc-pr-curve" class="csl-entry quarto-appendix-citeas" role="listitem">
-Xu, Xuefeng. 2025. <span>“ROC, PR, and PRG Curves.”</span> July 31. <a href="https://xuefeng-xu.github.io/blog/roc-pr-curve.html">https://xuefeng-xu.github.io/blog/roc-pr-curve.html</a>.
+</code></pre><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-roc-pr-curve" class="csl-entry quarto-appendix-citeas" role="listitem">
+Xu, X. (2025, July 31). <em>ROC, PR, and PRG Curves</em>. <a href="https://xuefeng-xu.github.io/blog/roc-pr-curve.html">https://xuefeng-xu.github.io/blog/roc-pr-curve.html</a>
 </div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -990,11 +1028,34 @@ Xu, Xuefeng. 2025. <span>“ROC, PR, and PRG Curves.”</span> July 31. <a href=
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/xuefeng-xu\.github\.io");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1003,13 +1064,79 @@ Xu, Xuefeng. 2025. <span>“ROC, PR, and PRG Curves.”</span> July 31. <a href=
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-            // target, if specified
-            link.setAttribute("target", "_blank");
-            if (link.getAttribute("rel") === null) {
+            // an explicit target wins over the site-wide setting
+            if (link.getAttribute("target") === null) {
+              link.setAttribute("target", "_blank");
+            }
+            if (link.getAttribute("rel") === null && opensNewContext(link)) {
               link.setAttribute("rel", "noopener");
             }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1023,6 +1150,7 @@ Xu, Xuefeng. 2025. <span>“ROC, PR, and PRG Curves.”</span> July 31. <a href=
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1067,44 +1195,54 @@ Xu, Xuefeng. 2025. <span>“ROC, PR, and PRG Curves.”</span> July 31. <a href=
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1203,6 +1341,9 @@ Xu, Xuefeng. 2025. <span>“ROC, PR, and PRG Curves.”</span> July 31. <a href=
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 <input type="hidden" id="giscus-base-theme" value="light">
 <input type="hidden" id="giscus-alt-theme" value="dark">
 <script>
@@ -1239,13 +1380,13 @@ Xu, Xuefeng. 2025. <span>“ROC, PR, and PRG Curves.”</span> July 31. <a href=
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>© 2026 <a href="..">Xuefeng Xu</a><br> License <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</div>   
     <div class="nav-footer-center">
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/xuefeng-xu/xuefeng-xu.github.io/blob/master/blog/roc-pr-curve.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>© 2026 <a href="..">Xuefeng Xu</a><br> License <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>Powered by <a href="https://quarto.org">Quarto</a><br> Hosted on <a href="https://pages.github.com">GitHub</a></p>
 </div>
   </div>
 </footer>

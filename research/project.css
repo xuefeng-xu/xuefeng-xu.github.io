@@ -2,6 +2,7 @@
 
 #title-block-header .description,
 #title-block-header .quarto-title-meta-heading,
-#title-block-header .date {
+#title-block-header .date,
+.about-image {
   display: none;
 }

@@ -2,14 +2,14 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.12.3">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-09-14">
 <meta name="description" content="A framework for preprocessing tabular data in federated learning.">
 
-<title>FedPS: Federated Preprocessing for structured data  via aggregated Statistics – Xuefeng Xu</title>
+<title>FedPS: Federated Preprocessing for  structured data via aggregated Statistics – Xuefeng Xu</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -28,7 +28,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+@media print {
+  html {
+    color-scheme: light only;
+  }
+  html, body, pre, code {
+    background-color: transparent;
+  }
+  body, a, a:visited, blockquote {
+    color: black;
+  }
+  pre, code {
+    padding: 0;
+  }
+  p, h2, h3 {
+    orphans: 3;
+    widows: 3;
+  }
+  h2, h3, h4 {
+    page-break-after: avoid;
+  }
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -41,20 +61,21 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../img/goose.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-7749293871c339a7c6910f03739b02b3.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/quarto-axe/axe.min.js"></script>
 <script src="../../site_libs/quarto-axe/axe-check.js" type="module"></script>
 <script id="quarto-axe-checker-options" type="text/plain">dHJ1ZQ==</script>
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-306a71d23513db73bc208cb2cc005136.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-7a7a7e64bc2a23f141cc9cfc011b9533.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-306a71d23513db73bc208cb2cc005136.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7ec610fc07a0595a4f4e663b35fb16e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-f4a507c02aac1e8bd80acbe81a5fe431.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-7ec610fc07a0595a4f4e663b35fb16e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -147,11 +168,11 @@ window.Quarto = {
 <meta property="og:image:width" content="585">
 <meta name="twitter:title" content="FedPS: Federated Preprocessing for structured data via aggregated Statistics – Xuefeng Xu">
 <meta name="twitter:description" content="A framework for preprocessing tabular data in federated learning.">
-<meta name="twitter:image" content="https://xuefeng-xu.github.io/research/fedps/img/cover-iid-mlp.svg">
+<meta name="twitter:image" content="https://xuefeng-xu.github.io/research/fedps/img/overview.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -174,6 +195,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -203,13 +225,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -304,6 +332,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -313,6 +342,7 @@ window.Quarto = {
         return;
       const alternate = e.matches
       toggleColorMode(alternate);
+      refreshSafariScrollbar();
       localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
       toggleGiscusIfUsed(alternate, darkModeDefault);
     });
@@ -326,15 +356,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Xuefeng Xu</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -374,8 +403,9 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -385,16 +415,18 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
 
 
 
 <div class="quarto-about-jolla">
+  <img src="img/overview.png" class="about-image
+  round " style="height: 15em; width: 15em;">
  <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">FedPS: Federated Preprocessing for structured data<br> via aggregated Statistics</h1>
+<h1 class="title">FedPS: Federated Preprocessing for<br> structured data via aggregated Statistics</h1>
 </div>
 <div>
   <div class="description">
@@ -411,14 +443,14 @@ window.Quarto = {
   </div>
 </header><div id="heading">
 <div class="center">
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722078756566656e6778203e7d7d1-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722067726168616d63203e7d7d2" class="level5">
-<h5 data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722078756566656e6778203e7d7d1-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722067726168616d63203e7d7d2"><a href="../..">Xuefeng Xu</a><span class="math inline">^1</span>, <a href="https://www.cs.ox.ac.uk/people/graham.cormode/newindex.html">Graham Cormode</a><span class="math inline">^2</span></h5>
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722070706c2e78756566656e6778203e7d7d1-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722070706c2e67726168616d63203e7d7d2" class="level5">
+<h5 data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722070706c2e78756566656e6778203e7d7d1-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722070706c2e67726168616d63203e7d7d2"><a href="../..">Xuefeng Xu</a><sup>1</sup>, <a href="https://www.cs.ox.ac.uk/people/graham.cormode/newindex.html">Graham Cormode</a><sup>2</sup></h5>
 </section>
-<section id="university-of-warwick-2university-of-oxford" class="level5">
-<h5 data-anchor-id="university-of-warwick-2university-of-oxford"><span class="math inline">^1</span>University of Warwick, <span class="math inline">^2</span>University of Oxford</h5>
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2076617220696e73742e7761727769636b203e7d7d-2b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2076617220696e73742e6f78666f7264203e7d7d" class="level5">
+<h5 data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2076617220696e73742e7761727769636b203e7d7d-2b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2076617220696e73742e6f78666f7264203e7d7d"><sup>1</sup>University of Warwick, <sup>2</sup>University of Oxford</h5>
 </section>
-<section id="tmlr-2026" class="level5">
-<h5 data-anchor-id="tmlr-2026">TMLR 2026</h5>
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722076656e75652e746d6c72203e7d7d-2026" class="level5">
+<h5 data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c207661722076656e75652e746d6c72203e7d7d-2026"><a href="https://tmlr.infinite-conf.org/paper_pages/MdeXZVjNKu.html">Transactions on Machine Learning Research (TMLR) 2026</a></h5>
 </section>
 </div>
 </div> 
@@ -430,11 +462,11 @@ window.Quarto = {
   </a>
   <a href="https://github.com/xuefeng-xu/fedps" class="about-link" rel="" target="">
     <i class="bi bi-github"></i>
-     <span class="about-link-text">Code1</span>
+     <span class="about-link-text">FedPS Library</span>
   </a>
   <a href="https://github.com/xuefeng-xu/fl-tabular" class="about-link" rel="" target="">
     <i class="bi bi-github"></i>
-     <span class="about-link-text">Code2</span>
+     <span class="about-link-text">Experiments</span>
   </a>
   <a href="https://www.youtube.com/watch?v=e7zOyQBjfBU" class="about-link" rel="" target="">
     <i class="bi bi-youtube"></i>
@@ -458,8 +490,8 @@ window.Quarto = {
 <p><a href="https://en.wikipedia.org/wiki/Data_preprocessing">Data preprocessing</a> is a crucial step in machine learning pipelines, transforming raw data into a suitable format for model training. However, in <a href="https://en.wikipedia.org/wiki/Federated_learning">federated learning (FL)</a>, where data is distributed across multiple clients, the vast majority of research has focused on model training, often neglecting the critical preprocessing phase.</p>
 <p>We introduce <strong>FedPS</strong>, a federated data preprocessing framework that uses aggregated summary statistics from clients to perform core preprocessing tasks, allowing clients to apply consistent transformations without centralizing raw data.</p>
 </section>
-<section id="preprocessing-strategies-in-fl" class="level2">
-<h2 data-anchor-id="preprocessing-strategies-in-fl">Preprocessing Strategies in FL</h2>
+<section id="preprocessing-strategies" class="level2">
+<h2 data-anchor-id="preprocessing-strategies">Preprocessing Strategies</h2>
 <p>Several preprocessing strategies are possible in federated learning:</p>
 <ol type="1">
 <li><strong>Centralized preprocessing</strong>: Upload all data to the server.</li>
@@ -482,8 +514,8 @@ Table&nbsp;1: Strategies for data preprocessing in federated learning.
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Strategies</th>
-<th style="text-align: left;">Key Summary</th>
+<th style="text-align: left;"><p>Strategies</p></th>
+<th style="text-align: left;"><p>Key Summary</p></th>
 </tr>
 </thead>
 <tbody>
@@ -563,17 +595,17 @@ Figure&nbsp;1: Overview of federated data preprocessing in FedPS.
 </section>
 <section id="case-studies" class="level2">
 <h2 data-anchor-id="case-studies">Case Studies</h2>
-<p><strong>Example 1</strong>: Implementing <a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html"><em>StandardScaler</em></a>, which ensures features have zero mean and unit variance.</p>
+<p><strong>Example 1</strong>: Implementing <a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html"><code>StandardScaler</code></a>, which ensures features have zero mean and unit variance.</p>
 <div class="steps">
 <ul>
-<li><span class="circled">1</span> Clients compute statistics <span class="math inline">(n, c=\sum_i x_i, s=\sum_i x_i^2)</span>, where <span class="math inline">n</span> is number of samples.</li>
+<li><span class="circled">1</span> Clients compute statistics <span class="math inline">(n, c=\sum_i x_i, s=\sum_i x_i^2)</span>, where <span class="math inline">n</span> is the number of samples.</li>
 <li><span class="circled">2</span> Server aggregates these statistics by summation: <span class="math inline">(N=\sum n, C=\sum c, S=\sum s)</span>.</li>
 <li><span class="circled">3</span> Server computes the global mean and variance: <span class="math inline">\mu=C/N</span>, <span class="math inline">\sigma^2=S/N-\mu^2</span>.</li>
 <li><span class="circled">4</span> Server broadcasts parameters <span class="math inline">(\mu, \sigma)</span> to all clients.</li>
 <li><span class="circled">5</span> Clients scale the feature as <span class="math inline">x'=(x-\mu)/\sigma</span>.</li>
 </ul>
 </div>
-<p><strong>Example 2</strong>: Implementing <a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.KBinsDiscretizer.html"><em>KBinsDiscretizer</em></a> (quantile), which discretizes continuous features into <span class="math inline">k</span> bins based on quantiles and ensures that each bin has the same number of samples.</p>
+<p><strong>Example 2</strong>: Implementing <a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.KBinsDiscretizer.html"><code>KBinsDiscretizer</code></a> (quantile), which discretizes continuous features into <span class="math inline">k</span> bins based on quantiles and ensures that each bin has the same number of samples.</p>
 <div class="steps">
 <ul>
 <li><span class="circled">1</span> Clients construct local quantile sketches.</li>
@@ -595,13 +627,13 @@ Figure&nbsp;1: Overview of federated data preprocessing in FedPS.
 <li><strong>Imputation</strong>: Fill in missing values (univariate or multivariate).</li>
 </ul>
 <p>We then examine the summary statistics required by preprocessors in <a href="https://scikit-learn.org/">Scikit-learn</a>. <a href="#tbl-statistics" class="quarto-xref">Table&nbsp;2</a> highlights representative preprocessors and their formulations.</p>
-<div id="tbl-statistics" class="striped hover quarto-float quarto-figure quarto-figure-center">
+<div id="tbl-statistics" class="hover quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-statistics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;2: Preprocessors and associated statistics.
 </figcaption>
 <div aria-describedby="tbl-statistics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table-striped table-hover caption-top table">
+<table class="table-hover caption-top table">
 <thead>
 <tr class="header">
 <th style="text-align: center;">Categories</th>
@@ -613,9 +645,9 @@ Table&nbsp;2: Preprocessors and associated statistics.
 <tbody>
 <tr class="odd">
 <td style="text-align: center;"><p>Scaling</p></td>
-<td style="text-align: center;"><p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MinMaxScaler.html"><em>MinMaxScaler</em></a></p>
-<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html"><em>StandardScaler</em></a></p>
-<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.RobustScaler.html"><em>RobustScaler</em></a></p></td>
+<td style="text-align: center;"><p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MinMaxScaler.html"><code>MinMaxScaler</code></a></p>
+<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html"><code>StandardScaler</code></a></p>
+<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.RobustScaler.html"><code>RobustScaler</code></a></p></td>
 <td style="text-align: center;"><p><span class="math inline">(x-x_{\min})/(x_{\max}-x_{\min})</span></p>
 <p><span class="math inline">(x-\mu)/\sigma</span></p>
 <p><span class="math inline">(x-Q_2)/(Q_3-Q_1)</span></p></td>
@@ -625,9 +657,9 @@ Table&nbsp;2: Preprocessors and associated statistics.
 </tr>
 <tr class="even">
 <td style="text-align: center;"><p>Encoding</p></td>
-<td style="text-align: center;"><p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.LabelEncoder.html"><em>LabelEncoder</em></a></p>
-<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html"><em>OneHotEncoder</em></a></p>
-<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OrdinalEncoder.html"><em>OrdinalEncoder</em></a></p></td>
+<td style="text-align: center;"><p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.LabelEncoder.html"><code>LabelEncoder</code></a></p>
+<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html"><code>OneHotEncoder</code></a></p>
+<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OrdinalEncoder.html"><code>OrdinalEncoder</code></a></p></td>
 <td style="text-align: center;"><p>ordinal(<span class="math inline">y</span>)</p>
 <p>one-hot(<span class="math inline">x</span>)</p>
 <p>ordinal(<span class="math inline">x</span>)</p></td>
@@ -637,8 +669,8 @@ Table&nbsp;2: Preprocessors and associated statistics.
 </tr>
 <tr class="odd">
 <td style="text-align: center;"><p>Transformation</p></td>
-<td style="text-align: center;"><p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.PowerTransformer.html"><em>PowerTransformer</em></a></p>
-<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.QuantileTransformer.html"><em>QuantileTransformer</em></a></p></td>
+<td style="text-align: center;"><p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.PowerTransformer.html"><code>PowerTransformer</code></a></p>
+<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.QuantileTransformer.html"><code>QuantileTransformer</code></a></p></td>
 <td style="text-align: center;"><p><span class="math inline">\psi(\lambda,x)</span></p>
 <p>CDF(<span class="math inline">x</span>), <span class="math inline">\Phi^{-1}</span>(CDF(<span class="math inline">x</span>))</p></td>
 <td style="text-align: center;"><p>Sum, Mean, Variance</p>
@@ -646,15 +678,15 @@ Table&nbsp;2: Preprocessors and associated statistics.
 </tr>
 <tr class="even">
 <td style="text-align: center;">Discretization</td>
-<td style="text-align: center;"><p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.KBinsDiscretizer.html"><em>KBinsDiscretizer</em></a></p></td>
+<td style="text-align: center;"><p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.KBinsDiscretizer.html"><code>KBinsDiscretizer</code></a></p></td>
 <td style="text-align: center;"><span class="math inline">j</span> if <span class="math inline">T_j\le x&lt;T_{j+1}</span></td>
 <td style="text-align: center;">Min, Max, <em>Quantile</em>, Mean</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;"><p>Imputation</p></td>
-<td style="text-align: center;"><p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.impute.SimpleImputer.html"><em>SimpleImputer</em></a></p>
-<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.impute.KNNImputer.html"><em>KNNImputer</em></a></p>
-<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.impute.IterativeImputer.html"><em>IterativeImputer</em></a></p></td>
+<td style="text-align: center;"><p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.impute.SimpleImputer.html"><code>SimpleImputer</code></a></p>
+<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.impute.KNNImputer.html"><code>KNNImputer</code></a></p>
+<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.impute.IterativeImputer.html"><code>IterativeImputer</code></a></p></td>
 <td style="text-align: center;"><p>mean(<span class="math inline">x</span>), median(<span class="math inline">x</span>), freq(<span class="math inline">x</span>)</p>
 <p>mean(<span class="math inline">k</span>-NN of <span class="math inline">x</span>)</p>
 <p>RegressionModel(<span class="math inline">x</span>)</p></td>
@@ -670,41 +702,56 @@ Table&nbsp;2: Preprocessors and associated statistics.
 <p>Basic statistics, Min, Max, Mean, Variance, are inexpensive to compute in a federated setting. In contrast, statistics like quantiles and frequent items require substantial communication if computed exactly. For these, we use <a href="https://datasketches.apache.org/">data sketching</a> techniques (quantile sketches, frequent-items sketches) to compute them.</p>
 <p>Some preprocessors rely on machine learning models, for example:</p>
 <ul>
-<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.KBinsDiscretizer.html"><em>KBinsDiscretizer</em></a> (kmeans) uses <a href="https://en.wikipedia.org/wiki/K-means_clustering"><span class="math inline">k</span>-means clustering</a>.</li>
-<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.impute.KNNImputer.html"><em>KNNImputer</em></a> uses <a href="https://en.wikipedia.org/wiki/K-nearest_neighbors_algorithm"><span class="math inline">k</span>-nearest neighbors</a>.</li>
-<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.impute.IterativeImputer.html"><em>IterativeImputer</em></a> uses <a href="https://en.wikipedia.org/wiki/Bayesian_linear_regression">Bayesian linear regression</a>.</li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.KBinsDiscretizer.html"><code>KBinsDiscretizer</code></a> (kmeans) uses <a href="https://en.wikipedia.org/wiki/K-means_clustering"><span class="math inline">k</span>-means clustering</a>.</li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.impute.KNNImputer.html"><code>KNNImputer</code></a> uses <a href="https://en.wikipedia.org/wiki/K-nearest_neighbors_algorithm"><span class="math inline">k</span>-nearest neighbors</a>.</li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.impute.IterativeImputer.html"><code>IterativeImputer</code></a> uses <a href="https://en.wikipedia.org/wiki/Bayesian_linear_regression">Bayesian linear regression</a>.</li>
 </ul>
 <p>We extend these algorithms to the federated setting, with sufficient statistics summarized in <a href="#tbl-statistics" class="quarto-xref">Table&nbsp;2</a>.</p>
 </section>
 <section id="empirical-evaluations" class="level2">
 <h2 data-anchor-id="empirical-evaluations">Empirical Evaluations</h2>
-<p>We evaluate <a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html"><em>StandardScaler</em></a> using federated, local, and no preprocessing strategies on the <a href="https://archive.ics.uci.edu/dataset/31/covertype">Cover dataset</a>. We train using the <a href="https://arxiv.org/abs/1602.05629">FedAvg</a> algorithm and an <a href="https://en.wikipedia.org/wiki/Multilayer_perceptron">MLP model</a>. Test accuracy results are shown in <a href="#fig-accuracy" class="quarto-xref">Figure&nbsp;2</a>. We consider both IID and non-IID settings:</p>
+<p>We evaluate <a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html"><code>StandardScaler</code></a> using federated, local, and no preprocessing strategies on the <a href="https://archive.ics.uci.edu/dataset/31/covertype">Cover dataset</a>. We train using the <a href="https://arxiv.org/abs/1602.05629">FedAvg</a> algorithm and an <a href="https://en.wikipedia.org/wiki/Multilayer_perceptron">MLP model</a>. Test accuracy results are shown in <a href="#fig-accuracy" class="quarto-xref">Figure&nbsp;2</a>. We consider both IID and non-IID settings:</p>
 <ul>
-<li><strong>IID setting</strong>: data is uniformly at random partitioned across clients.</li>
+<li><strong>IID setting</strong>: data is partitioned uniformly at random across clients.</li>
 <li><strong>Non-IID setting</strong>: data is partitioned with skewed label and feature distributions.</li>
 </ul>
 <div id="fig-accuracy" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-accuracy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="img/cover-iid-mlp.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-accuracy" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div id="fig-accuracy-iid" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-accuracy-iid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/cover-iid-mlp.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" data-ref-parent="fig-accuracy">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-accuracy-iid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) IID
+</figcaption>
 </figure>
 </div>
 </div>
-<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="img/cover-labelskew-mlp.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-accuracy" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div id="fig-accuracy-labelskew" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-accuracy-labelskew-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/cover-labelskew-mlp.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" data-ref-parent="fig-accuracy">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-accuracy-labelskew-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Label Skew
+</figcaption>
 </figure>
 </div>
 </div>
-<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="img/cover-featureskew-mlp.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-accuracy" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div id="fig-accuracy-featureskew" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-accuracy-featureskew-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/cover-featureskew-mlp.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" data-ref-parent="fig-accuracy">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-accuracy-featureskew-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(c) Feature Skew
+</figcaption>
 </figure>
 </div>
 </div>
@@ -716,47 +763,91 @@ Figure&nbsp;2: Test accuracy comparison under IID, label skew, and feature skew 
 </figure>
 </div>
 <p>The results highlight three key observations:</p>
-<ol type="1">
+<ul>
 <li>Preprocessing substantially improves accuracy compared with no preprocessing.</li>
 <li>Local preprocessing performs poorly in non-IID settings due to inconsistent transforms.</li>
 <li>Federated preprocessing achieves the most stable and highest performance.</li>
-</ol>
-<section id="takeaway-federated-learning-pipelines-should-incorporate-data-preprocessing-as-well-as-model-training." class="level5">
-<h5 data-anchor-id="takeaway-federated-learning-pipelines-should-incorporate-data-preprocessing-as-well-as-model-training."><em><mark>Takeaway: Federated learning pipelines should incorporate data preprocessing as well as model training.</mark></em></h5>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<section id="federated-learning-pipelines-should-incorporate-data-preprocessing-as-well-as-model-training." class="level5 callout-body-container callout-body">
+<h5 data-anchor-id="federated-learning-pipelines-should-incorporate-data-preprocessing-as-well-as-model-training.">Federated learning pipelines should incorporate data preprocessing as well as model training.</h5>
+</section>
+</div>
 
 
 
 </section>
-</section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@article{Xu2026fedps,
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@article{Xu2026fedps,
   author = {Xu, Xuefeng and Cormode, Graham},
-  title = {FedPS: {Federated} {Preprocessing} {for structured data via
-    aggregated} {Statistics}},
+  title = {FedPS: {Federated} {Preprocessing} for Structured Data via
+    Aggregated {Statistics}},
   journal = {Transactions on Machine Learning Research},
   date = {2026-09-24},
-  url = {https://openreview.net/forum?id=MdeXZVjNKu},
+  url = {https://xuefeng-xu.github.io/research/fedps/},
   langid = {en}
 }
-</code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-Xu2026fedps" class="csl-entry quarto-appendix-citeas" role="listitem">
-Xu, Xuefeng, and Graham Cormode. 2026. <span>“FedPS: Federated
-Preprocessing <span class="nocase">for structured data via
-aggregated</span> Statistics.”</span> <em>Transactions on Machine
-Learning Research</em>, accepted, September 24. <a href="https://openreview.net/forum?id=MdeXZVjNKu">https://openreview.net/forum?id=MdeXZVjNKu</a>.
+</code></pre><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-Xu2026fedps" class="csl-entry quarto-appendix-citeas" role="listitem">
+Xu, X., &amp; Cormode, G. (2026). FedPS: Federated Preprocessing for
+structured data via aggregated Statistics. <em>Transactions on Machine
+Learning Research</em>. <a href="https://xuefeng-xu.github.io/research/fedps/">https://xuefeng-xu.github.io/research/fedps/</a>
 </div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const isCodeAnnotation = (el) => {
@@ -824,11 +915,34 @@ Learning Research</em>, accepted, September 24. <a href="https://openreview.net/
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/xuefeng-xu\.github\.io");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -837,13 +951,79 @@ Learning Research</em>, accepted, September 24. <a href="https://openreview.net/
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-            // target, if specified
-            link.setAttribute("target", "_blank");
-            if (link.getAttribute("rel") === null) {
+            // an explicit target wins over the site-wide setting
+            if (link.getAttribute("target") === null) {
+              link.setAttribute("target", "_blank");
+            }
+            if (link.getAttribute("rel") === null && opensNewContext(link)) {
               link.setAttribute("rel", "noopener");
             }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -857,6 +1037,7 @@ Learning Research</em>, accepted, September 24. <a href="https://openreview.net/
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -901,44 +1082,54 @@ Learning Research</em>, accepted, September 24. <a href="https://openreview.net/
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1037,17 +1228,20 @@ Learning Research</em>, accepted, September 24. <a href="https://openreview.net/
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>© 2026 <a href="../..">Xuefeng Xu</a><br> License <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</div>   
     <div class="nav-footer-center">
       &nbsp;
     <div class="toc-actions"><ul><li><a href="https://github.com/xuefeng-xu/xuefeng-xu.github.io/blob/master/research/fedps/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>© 2026 <a href="../..">Xuefeng Xu</a><br> License <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>Powered by <a href="https://quarto.org">Quarto</a><br> Hosted on <a href="https://pages.github.com">GitHub</a></p>
 </div>
   </div>
 </footer>
